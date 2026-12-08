@@ -89,7 +89,7 @@
       --bg-top: #cbeeff;
       --bg-mid: #eaf8ff;
       --bg-bottom: #dcf7d6;
-      --card-shadow: 0 10px 0 rgba(20, 50, 90, 0.14), 0 16px 28px rgba(20, 50, 90, 0.12);
+      --card-shadow: 0 9px 0 rgba(20, 50, 90, 0.14), 0 14px 24px rgba(20, 50, 90, 0.12);
       --text-dark: #233142;
       --primary: #ff7b54;
       --secondary: #4dabf7;
@@ -173,7 +173,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 8px;
-      min-height: 50px;
+      min-height: 48px;
       flex-shrink: 0;
     }
 
@@ -184,8 +184,8 @@
       gap: 6px;
       border: none;
       border-radius: 999px;
-      padding: 9px 16px;
-      font-size: 0.98rem;
+      padding: 8px 15px;
+      font-size: 0.95rem;
       font-weight: 800;
       cursor: pointer;
       background: #ffffff;
@@ -211,7 +211,7 @@
     }
 
     .screen-title {
-      font-size: clamp(1.1rem, 3.2vw, 1.65rem);
+      font-size: clamp(1.08rem, 3.2vw, 1.62rem);
       font-weight: 900;
       text-align: center;
       color: #1c3d5a;
@@ -233,24 +233,24 @@
       display: flex;
     }
 
-    /* Home Menu (5 Games) */
+    /* Home Menu (6 Games in 2x3 Symmetrical Grid) */
     .hero-banner {
       text-align: center;
-      margin: 2px 0 10px;
+      margin: 0 0 8px;
       flex-shrink: 0;
     }
 
     .hero-banner h1 {
       margin: 0;
-      font-size: clamp(1.5rem, 4.6vw, 2.35rem);
+      font-size: clamp(1.42rem, 4.4vw, 2.25rem);
       font-weight: 900;
       color: #193b5c;
       text-shadow: 0 3px 0 #ffffff;
     }
 
     .hero-banner p {
-      margin: 3px 0 0;
-      font-size: clamp(0.88rem, 2.4vw, 1.08rem);
+      margin: 2px 0 0;
+      font-size: clamp(0.84rem, 2.3vw, 1.04rem);
       font-weight: 700;
       color: #3d5a73;
     }
@@ -260,24 +260,26 @@
       min-height: 0;
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
-      padding: 2px 2px 8px;
+      grid-template-rows: repeat(3, 1fr);
+      gap: 10px;
+      padding: 2px 2px 6px;
     }
 
     .menu-card {
       border: 4px solid #ffffff;
-      border-radius: 26px;
-      padding: 10px 12px;
+      border-radius: 24px;
+      padding: 8px 10px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 4px;
       cursor: pointer;
       box-shadow: var(--card-shadow);
       transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
       position: relative;
       overflow: hidden;
+      min-height: 0;
     }
 
     .menu-card:active {
@@ -288,53 +290,36 @@
     .menu-card.c-balloons { background: linear-gradient(145deg, #ff8787, #fa5252); color: #fff; }
     .menu-card.c-vehicles { background: linear-gradient(145deg, #74c0fc, #228be6); color: #fff; }
     .menu-card.c-counting { background: linear-gradient(145deg, #8ce99a, #37b24d); color: #fff; }
-    .menu-card.c-concepts {
-      background: linear-gradient(145deg, #b197fc, #7950f2);
-      color: #fff;
-      grid-column: 1 / -1;
-      flex-direction: row;
-      justify-content: center;
-      gap: 16px;
-      padding: 10px 18px;
-    }
-
-    .menu-card.c-concepts .menu-text-wrap {
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      text-align: left;
-    }
+    .menu-card.c-concepts { background: linear-gradient(145deg, #b197fc, #7950f2); color: #fff; }
+    .menu-card.c-order { background: linear-gradient(145deg, #f783ac, #d6336c); color: #fff; }
 
     .menu-icon {
-      width: clamp(50px, 11vw, 82px);
-      height: clamp(50px, 11vw, 82px);
+      width: clamp(44px, 9.5vw, 74px);
+      height: clamp(44px, 9.5vw, 74px);
       display: flex;
       align-items: center;
       justify-content: center;
       background: rgba(255, 255, 255, 0.92);
-      border-radius: 20px;
-      padding: 8px;
-      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.1);
+      border-radius: 18px;
+      padding: 6px;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
       flex-shrink: 0;
     }
 
     .menu-card h2 {
       margin: 0;
-      font-size: clamp(1.02rem, 3vw, 1.4rem);
+      font-size: clamp(0.96rem, 2.8vw, 1.32rem);
       font-weight: 900;
       text-align: center;
-    }
-
-    .menu-card.c-concepts h2,
-    .menu-card.c-concepts span {
-      text-align: left;
+      line-height: 1.15;
     }
 
     .menu-card span {
-      font-size: clamp(0.76rem, 2.1vw, 0.95rem);
+      font-size: clamp(0.72rem, 2vw, 0.9rem);
       font-weight: 700;
       opacity: 0.95;
       text-align: center;
+      line-height: 1.15;
     }
 
     /* Shared Option / Level Bar */
@@ -342,17 +327,17 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      gap: 8px;
-      margin-bottom: 8px;
+      gap: 6px;
+      margin-bottom: 6px;
       flex-wrap: wrap;
       flex-shrink: 0;
     }
 
     .mode-pill {
-      border: 3px solid #fff;
+      border: 2.5px solid #fff;
       border-radius: 999px;
-      padding: 6px 13px;
-      font-size: clamp(0.8rem, 2.3vw, 0.95rem);
+      padding: 5px 12px;
+      font-size: clamp(0.78rem, 2.2vw, 0.92rem);
       font-weight: 800;
       cursor: pointer;
       background: #e9ecef;
@@ -367,17 +352,22 @@
     .mode-pill.active {
       background: #339af0;
       color: #fff;
-      box-shadow: 0 4px 0 #1864ab;
+      box-shadow: 0 3px 0 #1864ab;
     }
 
     .mode-pill.green.active {
       background: #37b24d;
-      box-shadow: 0 4px 0 #2b8a3e;
+      box-shadow: 0 3px 0 #2b8a3e;
     }
 
     .mode-pill.purple.active {
       background: #7950f2;
-      box-shadow: 0 4px 0 #5f3dc4;
+      box-shadow: 0 3px 0 #5f3dc4;
+    }
+
+    .mode-pill.pink.active {
+      background: #d6336c;
+      box-shadow: 0 3px 0 #a61e4d;
     }
 
     .mode-pill.orange {
@@ -757,7 +747,7 @@
 
     .count-arena.grid-5 {
       display: grid;
-      grid-template-columns: repeat(5, 1fr);
+      grid-template-columns: repeat(5, minmax(0, 1fr));
       justify-items: center;
       align-content: center;
       gap: clamp(8px, 2vw, 16px);
@@ -906,7 +896,6 @@
 
     /* =========================================================
        GAME 5: KECIL BESAR, ATAS BAWAH, DI DALAM DI LUAR
-       Always Side-by-Side (Left & Right) on All Screens
        ========================================================= */
     .concept-prompt-card {
       background: #ffffff;
@@ -1021,6 +1010,224 @@
       transform: translateY(0);
     }
 
+    /* =========================================================
+       GAME 6: URUTKAN ANGKA (KOTAK ANGKA BERSIH TANPA KARAKTER)
+       ========================================================= */
+    #order-count-bar {
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+
+    #order-count-bar .mode-pill {
+      padding: 5px 10px;
+      font-size: clamp(0.74rem, 2.1vw, 0.9rem);
+    }
+
+    .order-prompt-card {
+      background: #ffffff;
+      border: 3.5px solid #f783ac;
+      border-radius: 18px;
+      padding: 6px 12px;
+      margin-bottom: 6px;
+      box-shadow: 0 4px 0 rgba(214, 51, 108, 0.15);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .order-next-badge {
+      background: #fff0f6;
+      color: #c2255c;
+      font-size: 0.82rem;
+      font-weight: 900;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .order-prompt-text {
+      flex: 1;
+      text-align: center;
+      font-size: clamp(0.92rem, 2.7vw, 1.22rem);
+      font-weight: 900;
+      color: #1c3d5a;
+    }
+
+    .order-board {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+      padding-bottom: 2px;
+    }
+
+    .order-section-label {
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: #3d5a73;
+      text-align: center;
+      margin-bottom: 5px;
+      line-height: 1.2;
+      flex-shrink: 0;
+    }
+
+    .order-slots-wrap {
+      background: rgba(255, 255, 255, 0.62);
+      border: 3px solid rgba(255, 255, 255, 0.92);
+      border-radius: 22px;
+      padding: 6px 8px 8px;
+      flex-shrink: 0;
+      overflow: hidden;
+    }
+
+    .order-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: clamp(5px, 1.6vw, 12px);
+      justify-items: center;
+    }
+
+    .order-slot {
+      width: 100%;
+      min-width: 0;
+      max-width: 116px;
+      height: clamp(46px, 7.6vh, 74px);
+      border-radius: 15px;
+      border: 3px dashed #adb5bd;
+      background: rgba(255, 255, 255, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+
+    .order-board.count-15 .order-slot {
+      height: clamp(34px, 5.2vh, 56px);
+      border-radius: 12px;
+      border-width: 2.5px;
+    }
+
+    .order-slot.next-target {
+      border-color: #f06595;
+      background: #fff0f6;
+    }
+
+    .order-slot .slot-ghost-num {
+      font-size: clamp(1.1rem, 3.3vw, 1.6rem);
+      font-weight: 900;
+      color: #ced4da;
+    }
+
+    .order-board.count-15 .order-slot .slot-ghost-num {
+      font-size: clamp(0.95rem, 2.8vw, 1.35rem);
+    }
+
+    .order-slot.next-target .slot-ghost-num {
+      color: #f06595;
+    }
+
+    .order-slot.filled {
+      border: 3px solid #37b24d;
+      background: linear-gradient(180deg, #ebfbee 0%, #d3f9d8 100%);
+      box-shadow: 0 3px 0 rgba(55, 178, 77, 0.25);
+      animation: popBounce 0.42s ease;
+    }
+
+    .order-slot .slot-num {
+      font-size: clamp(1.25rem, 3.8vw, 1.9rem);
+      font-weight: 900;
+      color: #2b8a3e;
+      line-height: 1;
+    }
+
+    .order-board.count-15 .order-slot .slot-num {
+      font-size: clamp(1.05rem, 3.2vw, 1.55rem);
+    }
+
+    .order-pool-wrap {
+      flex: 1;
+      min-height: 0;
+      background: rgba(255, 255, 255, 0.76);
+      border: 3px solid #ffffff;
+      border-radius: 24px;
+      padding: 7px 8px 9px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      overflow: hidden;
+    }
+
+    .order-box {
+      width: 100%;
+      min-width: 0;
+      max-width: 124px;
+      height: clamp(56px, 10vh, 98px);
+      background: var(--tile-bg, #ffffff);
+      border: 3.5px solid var(--tile-border, #4dabf7);
+      border-radius: 18px;
+      box-shadow: 0 5px 0 var(--tile-shadow, rgba(34, 139, 230, 0.24));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 3px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s, opacity 0.2s;
+    }
+
+    .order-board.count-15 .order-box {
+      height: clamp(42px, 6.6vh, 72px);
+      border-radius: 14px;
+      border-width: 3px;
+      box-shadow: 0 4px 0 var(--tile-shadow, rgba(34, 139, 230, 0.24));
+    }
+
+    .order-box:active {
+      transform: translateY(3px) scale(0.95);
+    }
+
+    .order-box.hint-pulse {
+      border-color: #fab005 !important;
+      background: #fff9db !important;
+      box-shadow: 0 5px 0 rgba(250, 176, 5, 0.38) !important;
+      animation: popBounce 0.6s infinite alternate;
+    }
+
+    .order-box.wrong {
+      border-color: #ff6b6b !important;
+      background: #fff5f5 !important;
+      animation: gentleShake 0.4s ease;
+    }
+
+    .order-box.placed {
+      opacity: 0.2;
+      pointer-events: none;
+      transform: scale(0.88);
+      border-color: #ced4da;
+      box-shadow: none;
+    }
+
+    .order-box-num {
+      color: var(--tile-text, #1864ab);
+      font-size: clamp(1.45rem, 4.8vw, 2.25rem);
+      font-weight: 900;
+      line-height: 1;
+      text-align: center;
+    }
+
+    .order-board.count-15 .order-box-num {
+      font-size: clamp(1.2rem, 4.1vw, 1.85rem);
+    }
+
     /* Confetti Layer */
     #confetti-layer {
       position: fixed;
@@ -1081,7 +1288,7 @@
       </button>
     </header>
 
-    <!-- HOME SCREEN -->
+    <!-- HOME SCREEN (6 GAMES) -->
     <section id="screen-home" class="screen active">
       <div class="hero-banner">
         <h1>🎈 Dunia Bermain Si Kecil</h1>
@@ -1114,10 +1321,14 @@
 
         <button class="menu-card c-concepts" data-target="concepts">
           <div class="menu-icon" id="menu-icon-concepts"></div>
-          <div class="menu-text-wrap">
-            <h2>Kecil Besar & Posisi</h2>
-            <span>Kecil–Besar, Atas–Bawah, Di Dalam–Di Luar</span>
-          </div>
+          <h2>Kecil Besar & Posisi</h2>
+          <span>Atas–Bawah, Dalam–Luar</span>
+        </button>
+
+        <button class="menu-card c-order" data-target="order">
+          <div class="menu-icon" id="menu-icon-order"></div>
+          <h2>Urutkan Angka</h2>
+          <span>Susun Kotak 1–15</span>
         </button>
       </div>
     </section>
@@ -1195,6 +1406,31 @@
         <span style="font-size:1.35rem;">🔊</span>
       </div>
       <div id="concept-arena" class="concept-arena"></div>
+    </section>
+
+    <!-- GAME 6: URUTKAN ANGKA (KOTAK ANGKA MURNI) -->
+    <section id="screen-order" class="screen">
+      <div class="mode-bar" id="order-count-bar">
+        <button class="mode-pill pink active" data-count="5">⭐ 1–5</button>
+        <button class="mode-pill pink" data-count="10">⭐⭐ 1–10</button>
+        <button class="mode-pill pink" data-count="15">🏆 1–15</button>
+        <button class="mode-pill orange" id="btn-order-shuffle">🔄 Acak Ulang</button>
+      </div>
+      <div id="order-prompt-card" class="order-prompt-card" title="Ketuk untuk dengar ulang">
+        <span id="order-next-badge" class="order-next-badge">Cari: 1</span>
+        <div id="order-prompt-text" class="order-prompt-text">Urutkan angka dari 1 sampai 5!</div>
+        <span style="font-size:1.25rem;">🔊</span>
+      </div>
+      <div class="order-board">
+        <div class="order-slots-wrap">
+          <div class="order-section-label">✨ Urutan Angka</div>
+          <div id="order-slots" class="order-grid"></div>
+        </div>
+        <div class="order-pool-wrap">
+          <div class="order-section-label">👇 Ketuk Kotak Angka yang Benar</div>
+          <div id="order-pool" class="order-grid"></div>
+        </div>
+      </div>
     </section>
   </div>
 
@@ -1340,10 +1576,10 @@
     })();
 
     /* =========================================================
-       2. CUSTOM SVG ILLUSTRATIONS
+       2. CUSTOM SVG ILLUSTRATIONS (30+ ITEMS: 10 HEWAN, 10 BUAH, 10 TRANSPORTASI)
        ========================================================= */
     const SVGS = {
-      /* Animals */
+      /* --- 10 HEWAN --- */
       kucing: `<svg viewBox="0 0 100 100"><polygon points="20,42 28,14 45,32" fill="#ffa94d"/><polygon points="80,42 72,14 55,32" fill="#ffa94d"/><circle cx="50" cy="56" r="32" fill="#ffc078"/><circle cx="39" cy="50" r="4.5" fill="#233142"/><circle cx="61" cy="50" r="4.5" fill="#233142"/><polygon points="46,58 54,58 50,63" fill="#ff6b6b"/><path d="M42,66 Q50,73 58,66" stroke="#233142" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="16" y1="56" x2="32" y2="58" stroke="#233142" stroke-width="2.5"/><line x1="84" y1="56" x2="68" y2="58" stroke="#233142" stroke-width="2.5"/></svg>`,
       anjing: `<svg viewBox="0 0 100 100"><ellipse cx="22" cy="54" rx="11" ry="22" fill="#8d5524"/><ellipse cx="78" cy="54" rx="11" ry="22" fill="#8d5524"/><circle cx="50" cy="54" r="31" fill="#c68642"/><ellipse cx="50" cy="64" rx="16" ry="12" fill="#f1c27d"/><circle cx="39" cy="48" r="4.5" fill="#233142"/><circle cx="61" cy="48" r="4.5" fill="#233142"/><ellipse cx="50" cy="58" rx="6" ry="4.5" fill="#233142"/><path d="M44,68 Q50,74 56,68" stroke="#233142" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
       sapi: `<svg viewBox="0 0 100 100"><path d="M26,28 Q20,16 32,22" stroke="#fab005" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M74,28 Q80,16 68,22" stroke="#fab005" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="50" cy="52" r="31" fill="#ffffff" stroke="#dee2e6" stroke-width="2"/><circle cx="34" cy="40" r="9" fill="#343a40"/><ellipse cx="50" cy="66" rx="22" ry="14" fill="#ffccd5"/><circle cx="40" cy="47" r="4" fill="#233142"/><circle cx="60" cy="47" r="4" fill="#233142"/><circle cx="43" cy="66" r="3" fill="#a61e4d"/><circle cx="57" cy="66" r="3" fill="#a61e4d"/></svg>`,
@@ -1352,29 +1588,52 @@
       katak: `<svg viewBox="0 0 100 100"><circle cx="34" cy="30" r="12" fill="#51cf66"/><circle cx="66" cy="30" r="12" fill="#51cf66"/><circle cx="34" cy="30" r="6" fill="#fff"/><circle cx="66" cy="30" r="6" fill="#fff"/><circle cx="34" cy="30" r="3" fill="#233142"/><circle cx="66" cy="30" r="3" fill="#233142"/><ellipse cx="50" cy="58" rx="34" ry="26" fill="#51cf66"/><path d="M32,62 Q50,76 68,62" stroke="#2b8a3e" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
       gajah: `<svg viewBox="0 0 100 100"><ellipse cx="20" cy="52" rx="14" ry="22" fill="#adb5bd"/><ellipse cx="80" cy="52" rx="14" ry="22" fill="#adb5bd"/><circle cx="50" cy="50" r="28" fill="#ced4da"/><circle cx="40" cy="44" r="4" fill="#233142"/><circle cx="60" cy="44" r="4" fill="#233142"/><path d="M46,54 L46,78 Q46,86 56,84" stroke="#adb5bd" stroke-width="11" fill="none" stroke-linecap="round"/></svg>`,
       ayam: `<svg viewBox="0 0 100 100"><path d="M42,22 Q50,10 58,22" fill="#fa5252"/><circle cx="50" cy="54" r="30" fill="#fff9db" stroke="#ffe066" stroke-width="3"/><circle cx="39" cy="48" r="4" fill="#233142"/><circle cx="61" cy="48" r="4" fill="#233142"/><polygon points="43,56 57,56 50,67" fill="#ff922b"/></svg>`,
+      kelinci: `<svg viewBox="0 0 100 100"><ellipse cx="36" cy="26" rx="8" ry="22" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2"/><ellipse cx="64" cy="26" rx="8" ry="22" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2"/><ellipse cx="36" cy="26" rx="4" ry="15" fill="#ffccd5"/><ellipse cx="64" cy="26" rx="4" ry="15" fill="#ffccd5"/><circle cx="50" cy="60" r="28" fill="#f8f9fa" stroke="#dee2e6" stroke-width="2"/><circle cx="40" cy="54" r="4" fill="#233142"/><circle cx="60" cy="54" r="4" fill="#233142"/><circle cx="50" cy="63" r="4" fill="#ff8787"/><path d="M44,69 Q50,74 56,69" stroke="#233142" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>`,
+      ikan: `<svg viewBox="0 0 100 100"><polygon points="68,50 90,30 90,70" fill="#ff922b"/><path d="M36,28 Q50,14 60,30" fill="#fcc419"/><ellipse cx="44" cy="50" rx="30" ry="22" fill="#ffa94d"/><circle cx="28" cy="46" r="5" fill="#ffffff"/><circle cx="27" cy="46" r="2.8" fill="#233142"/><path d="M46,36 Q54,50 46,64" stroke="#f76707" stroke-width="3.5" fill="none" stroke-linecap="round"/></svg>`,
 
-      /* Vehicles, Shapes & Objects */
+      /* --- 10 BUAH --- */
+      apel: `<svg viewBox="0 0 100 100"><path d="M50,24 Q58,12 66,18 Q58,26 50,24" fill="#40c057"/><rect x="48" y="16" width="4" height="12" rx="2" fill="#8d5524"/><path d="M50,28 C30,24 18,42 22,64 C26,82 42,88 50,82 C58,88 74,82 78,64 C82,42 70,24 50,28 Z" fill="#fa5252"/><ellipse cx="36" cy="44" rx="5" ry="10" fill="rgba(255,255,255,0.45)" transform="rotate(-20 36 44)"/></svg>`,
+      jeruk: `<svg viewBox="0 0 100 100"><path d="M50,22 Q62,12 70,20 Q60,28 50,22" fill="#40c057"/><circle cx="50" cy="56" r="32" fill="#ff922b"/><circle cx="38" cy="44" r="4" fill="rgba(255,255,255,0.45)"/></svg>`,
+      stroberi: `<svg viewBox="0 0 100 100"><path d="M34,26 L50,34 L66,26 L58,18 L50,24 L42,18 Z" fill="#40c057"/><path d="M28,32 C28,24 72,24 72,32 C72,58 56,84 50,84 C44,84 28,58 28,32 Z" fill="#ff4d6d"/><circle cx="42" cy="44" r="2.2" fill="#fff3bf"/><circle cx="58" cy="44" r="2.2" fill="#fff3bf"/><circle cx="50" cy="56" r="2.2" fill="#fff3bf"/><circle cx="44" cy="68" r="2.2" fill="#fff3bf"/><circle cx="56" cy="68" r="2.2" fill="#fff3bf"/></svg>`,
+      pisang: `<svg viewBox="0 0 100 100"><path d="M26,74 C44,82 72,68 78,34 C80,24 74,18 68,22 C66,46 48,62 24,64 C18,64 18,70 26,74 Z" fill="#ffe066" stroke="#fab005" stroke-width="2.5"/><path d="M32,68 C48,72 68,58 72,32" stroke="#fff9db" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="72" cy="21" r="3" fill="#8d5524"/><circle cx="21" cy="68" r="3" fill="#8d5524"/></svg>`,
+      anggur: `<svg viewBox="0 0 100 100"><path d="M50,22 Q64,12 72,20 Q60,28 50,22" fill="#40c057"/><rect x="48" y="14" width="4" height="12" rx="2" fill="#8d5524"/><circle cx="38" cy="38" r="11" fill="#9775fa"/><circle cx="62" cy="38" r="11" fill="#845ef7"/><circle cx="50" cy="42" r="11" fill="#7950f2"/><circle cx="42" cy="56" r="11" fill="#845ef7"/><circle cx="58" cy="56" r="11" fill="#7048e8"/><circle cx="50" cy="72" r="11" fill="#7950f2"/></svg>`,
+      semangka: `<svg viewBox="0 0 100 100"><path d="M14,42 A36,36 0 0,0 86,42 Z" fill="#40c057"/><path d="M20,42 A30,30 0 0,0 80,42 Z" fill="#ebfbee"/><path d="M23,42 A27,27 0 0,0 77,42 Z" fill="#ff6b6b"/><circle cx="40" cy="52" r="2.3" fill="#233142"/><circle cx="50" cy="58" r="2.3" fill="#233142"/><circle cx="60" cy="52" r="2.3" fill="#233142"/></svg>`,
+      nanas: `<svg viewBox="0 0 100 100"><polygon points="50,10 42,30 58,30" fill="#2b8a3e"/><polygon points="34,16 38,32 48,30" fill="#40c057"/><polygon points="66,16 62,32 52,30" fill="#40c057"/><ellipse cx="50" cy="58" rx="24" ry="30" fill="#fcc419"/><path d="M34,46 L66,68 M34,68 L66,46 M50,32 L50,84" stroke="#e67700" stroke-width="2.5"/></svg>`,
+      ceri: `<svg viewBox="0 0 100 100"><path d="M36,64 Q44,36 54,22 Q62,38 66,64" stroke="#2b8a3e" stroke-width="4" fill="none"/><ellipse cx="62" cy="24" rx="11" ry="6" fill="#51cf66" transform="rotate(-20 62 24)"/><circle cx="36" cy="68" r="15" fill="#e03131"/><circle cx="66" cy="68" r="15" fill="#fa5252"/><circle cx="31" cy="63" r="3.5" fill="rgba(255,255,255,0.5)"/><circle cx="61" cy="63" r="3.5" fill="rgba(255,255,255,0.5)"/></svg>`,
+      pir: `<svg viewBox="0 0 100 100"><path d="M50,20 Q60,12 66,18 Q58,24 50,20" fill="#40c057"/><rect x="48" y="14" width="4" height="10" rx="2" fill="#8d5524"/><path d="M50,24 C38,24 36,38 30,50 C22,64 28,84 50,84 C72,84 78,64 70,50 C64,38 62,24 50,24 Z" fill="#a9e34b" stroke="#82c91e" stroke-width="2"/></svg>`,
+      mangga: `<svg viewBox="0 0 100 100"><path d="M52,22 Q64,12 72,20 Q62,28 52,22" fill="#40c057"/><path d="M52,24 C30,24 22,48 30,68 C38,84 64,84 72,66 C80,48 70,24 52,24 Z" fill="#ffa94d"/><path d="M38,38 Q34,54 42,68" stroke="rgba(255,255,255,0.45)" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+
+      /* --- 10 ALAT TRANSPORTASI --- */
       mobil: `<svg viewBox="0 0 100 100"><rect x="14" y="46" width="72" height="24" rx="10" fill="#fa5252"/><path d="M28,46 L36,28 L64,28 L72,46 Z" fill="#ff8787"/><rect x="38" y="32" width="24" height="12" rx="3" fill="#e7f5ff"/><circle cx="30" cy="72" r="10" fill="#233142"/><circle cx="70" cy="72" r="10" fill="#233142"/><circle cx="30" cy="72" r="4" fill="#ced4da"/><circle cx="70" cy="72" r="4" fill="#ced4da"/></svg>`,
       bus: `<svg viewBox="0 0 100 100"><rect x="14" y="28" width="72" height="42" rx="10" fill="#fcc419"/><rect x="22" y="35" width="16" height="14" rx="3" fill="#e7f5ff"/><rect x="42" y="35" width="16" height="14" rx="3" fill="#e7f5ff"/><rect x="62" y="35" width="16" height="14" rx="3" fill="#e7f5ff"/><circle cx="30" cy="72" r="10" fill="#233142"/><circle cx="70" cy="72" r="10" fill="#233142"/></svg>`,
       pesawat: `<svg viewBox="0 0 100 100"><path d="M14,54 L42,46 L48,20 L58,20 L56,46 L82,48 L88,40 L92,40 L88,56 L56,58 L58,80 L48,80 L42,58 L14,58 Z" fill="#339af0"/></svg>`,
       roket: `<svg viewBox="0 0 100 100"><path d="M50,12 C64,26 68,48 64,68 L36,68 C32,48 36,26 50,12 Z" fill="#ff6b6b"/><polygon points="36,54 20,72 36,68" fill="#fcc419"/><polygon points="64,54 80,72 64,68" fill="#fcc419"/><circle cx="50" cy="42" r="9" fill="#e7f5ff" stroke="#339af0" stroke-width="3"/><polygon points="42,68 58,68 50,86" fill="#ff922b"/></svg>`,
       kapal: `<svg viewBox="0 0 100 100"><polygon points="48,18 48,54 22,54" fill="#ffd43b"/><polygon points="52,24 52,54 78,54" fill="#ff8787"/><polygon points="14,58 86,58 74,78 26,78" fill="#228be6"/></svg>`,
       helikopter: `<svg viewBox="0 0 100 100"><rect x="24" y="22" width="56" height="6" rx="3" fill="#495057"/><rect x="49" y="26" width="6" height="14" fill="#495057"/><ellipse cx="54" cy="52" rx="26" ry="18" fill="#20c997"/><rect x="12" y="48" width="22" height="8" rx="4" fill="#20c997"/><rect x="10" y="40" width="6" height="22" rx="3" fill="#495057"/><path d="M36,76 L72,76" stroke="#495057" stroke-width="5" stroke-linecap="round"/></svg>`,
+      kereta: `<svg viewBox="0 0 100 100"><rect x="20" y="34" width="60" height="34" rx="8" fill="#40c057"/><rect x="26" y="22" width="12" height="14" rx="3" fill="#233142"/><rect x="52" y="40" width="20" height="14" rx="3" fill="#e7f5ff"/><circle cx="32" cy="72" r="9" fill="#233142"/><circle cx="52" cy="72" r="9" fill="#233142"/><circle cx="70" cy="72" r="9" fill="#233142"/></svg>`,
+      sepeda: `<svg viewBox="0 0 100 100"><circle cx="28" cy="66" r="15" fill="none" stroke="#233142" stroke-width="5"/><circle cx="72" cy="66" r="15" fill="none" stroke="#233142" stroke-width="5"/><polyline points="28,66 46,44 64,44 72,66" fill="none" stroke="#339af0" stroke-width="5" stroke-linejoin="round"/><line x1="46" y1="44" x2="50" y2="66" stroke="#339af0" stroke-width="5"/><line x1="60" y1="34" x2="70" y2="34" stroke="#ff922b" stroke-width="5" stroke-linecap="round"/><line x1="40" y1="38" x2="50" y2="38" stroke="#ff922b" stroke-width="5" stroke-linecap="round"/></svg>`,
+      truk: `<svg viewBox="0 0 100 100"><rect x="12" y="32" width="48" height="36" rx="6" fill="#ff922b"/><path d="M60,44 L78,44 L86,56 L86,68 L60,68 Z" fill="#339af0"/><rect x="65" y="48" width="12" height="10" rx="2" fill="#e7f5ff"/><circle cx="28" cy="72" r="10" fill="#233142"/><circle cx="72" cy="72" r="10" fill="#233142"/></svg>`,
+      balonUdara: `<svg viewBox="0 0 100 100"><path d="M50,12 C28,12 20,32 28,50 C34,62 40,66 42,70 L58,70 C60,66 66,62 72,50 C80,32 72,12 50,12 Z" fill="#f06595"/><path d="M50,12 C40,12 38,32 42,70 L58,70 C62,32 60,12 50,12 Z" fill="#fcc419"/><rect x="41" y="76" width="18" height="12" rx="3" fill="#b45309"/><line x1="43" y1="70" x2="43" y2="76" stroke="#495057" stroke-width="2"/><line x1="57" y1="70" x2="57" y2="76" stroke="#495057" stroke-width="2"/></svg>`,
+
+      /* --- OTHER SHAPES & MENU ICONS --- */
       bintang: `<svg viewBox="0 0 100 100"><polygon points="50,12 61,38 89,40 68,58 74,86 50,71 26,86 32,58 11,40 39,38" fill="#fcc419"/></svg>`,
       hati: `<svg viewBox="0 0 100 100"><path d="M50,84 C20,64 12,44 26,28 C36,18 46,24 50,34 C54,24 64,18 74,28 C88,44 80,64 50,84 Z" fill="#ff6b6b"/></svg>`,
       rumah: `<svg viewBox="0 0 100 100"><polygon points="50,16 14,48 86,48" fill="#fa5252"/><rect x="24" y="48" width="52" height="36" rx="4" fill="#ffe066"/><rect x="43" y="60" width="14" height="24" fill="#8d5524"/></svg>`,
       payung: `<svg viewBox="0 0 100 100"><path d="M16,52 C16,28 84,28 84,52 Z" fill="#9775fa"/><path d="M50,52 L50,76 C50,84 40,84 40,78" stroke="#495057" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
       bulan: `<svg viewBox="0 0 100 100"><path d="M62,16 C38,18 22,38 26,62 C30,82 50,92 70,84 C52,82 40,66 42,46 C44,32 52,22 62,16 Z" fill="#fcc419"/></svg>`,
       pohon: `<svg viewBox="0 0 100 100"><rect x="43" y="58" width="14" height="26" rx="3" fill="#8d5524"/><circle cx="50" cy="40" r="24" fill="#40c057"/><circle cx="34" cy="48" r="16" fill="#51cf66"/><circle cx="66" cy="48" r="16" fill="#51cf66"/></svg>`,
-
-      /* Fruits & Items for Counting */
-      apel: `<svg viewBox="0 0 100 100"><path d="M50,24 Q58,12 66,18 Q58,26 50,24" fill="#40c057"/><rect x="48" y="16" width="4" height="12" rx="2" fill="#8d5524"/><path d="M50,28 C30,24 18,42 22,64 C26,82 42,88 50,82 C58,88 74,82 78,64 C82,42 70,24 50,28 Z" fill="#fa5252"/><ellipse cx="36" cy="44" rx="5" ry="10" fill="rgba(255,255,255,0.45)" transform="rotate(-20 36 44)"/></svg>`,
-      jeruk: `<svg viewBox="0 0 100 100"><path d="M50,22 Q62,12 70,20 Q60,28 50,22" fill="#40c057"/><circle cx="50" cy="56" r="32" fill="#ff922b"/><circle cx="38" cy="44" r="4" fill="rgba(255,255,255,0.45)"/></svg>`,
-      stroberi: `<svg viewBox="0 0 100 100"><path d="M34,26 L50,34 L66,26 L58,18 L50,24 L42,18 Z" fill="#40c057"/><path d="M28,32 C28,24 72,24 72,32 C72,58 56,84 50,84 C44,84 28,58 28,32 Z" fill="#ff4d6d"/><circle cx="42" cy="44" r="2.2" fill="#fff3bf"/><circle cx="58" cy="44" r="2.2" fill="#fff3bf"/><circle cx="50" cy="56" r="2.2" fill="#fff3bf"/><circle cx="44" cy="68" r="2.2" fill="#fff3bf"/><circle cx="56" cy="68" r="2.2" fill="#fff3bf"/></svg>`,
       donat: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="#f59f00"/><path d="M18,46 C22,24 78,24 82,46 C76,54 68,46 60,52 C52,58 46,46 38,52 C30,58 22,50 18,46 Z" fill="#ff8787"/><circle cx="50" cy="50" r="11" fill="#eaf8ff"/></svg>`,
       bola: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="#339af0"/><path d="M20,34 Q50,52 80,34" stroke="#fcc419" stroke-width="8" fill="none"/><path d="M20,66 Q50,48 80,66" stroke="#ff6b6b" stroke-width="8" fill="none"/><circle cx="50" cy="50" r="36" fill="none" stroke="#1864ab" stroke-width="3"/></svg>`,
       balonIcon: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="44" rx="28" ry="34" fill="#fa5252"/><polygon points="50,78 43,85 57,85" fill="#fa5252"/><path d="M50,85 Q45,94 53,98" stroke="#495057" stroke-width="3" fill="none"/></svg>`,
-      conceptsIcon: `<svg viewBox="0 0 100 100"><circle cx="34" cy="54" r="24" fill="#ff922b"/><circle cx="74" cy="66" r="12" fill="#4dabf7"/><polygon points="50,12 62,26 38,26" fill="#40c057"/></svg>`
+      conceptsIcon: `<svg viewBox="0 0 100 100"><circle cx="34" cy="54" r="24" fill="#ff922b"/><circle cx="74" cy="66" r="12" fill="#4dabf7"/><polygon points="50,12 62,26 38,26" fill="#40c057"/></svg>`,
+      orderIcon: `<svg viewBox="0 0 100 100">
+        <rect x="10" y="34" width="24" height="34" rx="6" fill="#4dabf7"/>
+        <text x="22" y="57" text-anchor="middle" font-size="18" font-weight="900" fill="#fff" font-family="sans-serif">1</text>
+        <rect x="38" y="26" width="24" height="42" rx="6" fill="#fcc419"/>
+        <text x="50" y="54" text-anchor="middle" font-size="18" font-weight="900" fill="#233142" font-family="sans-serif">2</text>
+        <rect x="66" y="18" width="24" height="50" rx="6" fill="#51cf66"/>
+        <text x="78" y="50" text-anchor="middle" font-size="18" font-weight="900" fill="#fff" font-family="sans-serif">3</text>
+      </svg>`
     };
 
     document.getElementById('menu-icon-animals').innerHTML = SVGS.singa;
@@ -1382,6 +1641,7 @@
     document.getElementById('menu-icon-vehicles').innerHTML = SVGS.roket;
     document.getElementById('menu-icon-counting').innerHTML = SVGS.apel;
     document.getElementById('menu-icon-concepts').innerHTML = SVGS.conceptsIcon;
+    document.getElementById('menu-icon-order').innerHTML = SVGS.orderIcon;
 
     /* =========================================================
        3. CELEBRATION CONFETTI
@@ -1411,7 +1671,8 @@
       balloons: document.getElementById('screen-balloons'),
       vehicles: document.getElementById('screen-vehicles'),
       counting: document.getElementById('screen-counting'),
-      concepts: document.getElementById('screen-concepts')
+      concepts: document.getElementById('screen-concepts'),
+      order: document.getElementById('screen-order')
     };
 
     const titles = {
@@ -1420,7 +1681,8 @@
       balloons: 'Letuskan Balon',
       vehicles: 'Gambar & Bayangan',
       counting: 'Belajar Berhitung',
-      concepts: 'Kecil Besar & Posisi'
+      concepts: 'Kecil Besar & Posisi',
+      order: 'Urutkan Angka'
     };
 
     let currentScreen = 'home';
@@ -1439,6 +1701,7 @@
       if (name === 'vehicles') initVehicles();
       if (name === 'counting') initCounting();
       if (name === 'concepts') initConcepts();
+      if (name === 'order') initOrderGame();
     }
 
     document.querySelectorAll('.menu-card').forEach(btn => {
@@ -1861,6 +2124,8 @@
       { key: 'apel', label: 'Apel' },
       { key: 'jeruk', label: 'Jeruk' },
       { key: 'stroberi', label: 'Stroberi' },
+      { key: 'pisang', label: 'Pisang' },
+      { key: 'semangka', label: 'Semangka' },
       { key: 'donat', label: 'Donat' },
       { key: 'bintang', label: 'Bintang' }
     ];
@@ -2040,7 +2305,6 @@
     }
 
     const CONCEPT_ROUNDS = [
-      /* 1. KECIL vs BESAR */
       {
         category: 'size',
         tag: '🐘 Kecil / Besar',
@@ -2121,8 +2385,6 @@
           }
         ]
       },
-
-      /* 2. ATAS vs BAWAH */
       {
         category: 'vertical',
         tag: '⬆️ Atas / Bawah',
@@ -2253,8 +2515,6 @@
           }
         ]
       },
-
-      /* 3. DI DALAM vs DI LUAR */
       {
         category: 'containment',
         tag: '📦 Dalam / Luar',
@@ -2461,6 +2721,146 @@
         SoundEngine.speak(currentTargetOption.wrongHint);
       }
     }
+
+    /* =========================================================
+       10. GAME 6: URUTKAN ANGKA (KOTAK ANGKA BERSIH 1–15)
+       ========================================================= */
+    const TILE_PALETTES = [
+      { bg: '#e7f5ff', border: '#4dabf7', text: '#1864ab', shadow: 'rgba(34, 139, 230, 0.24)' },
+      { bg: '#fff4e6', border: '#ffa94d', text: '#d9480f', shadow: 'rgba(247, 103, 7, 0.24)' },
+      { bg: '#f3f0ff', border: '#9775fa', text: '#5f3dc4', shadow: 'rgba(121, 80, 242, 0.24)' },
+      { bg: '#fff0f6', border: '#f783ac', text: '#c2255c', shadow: 'rgba(214, 51, 108, 0.24)' },
+      { bg: '#e6fcf5', border: '#38d9a9', text: '#087f5b', shadow: 'rgba(12, 166, 120, 0.24)' }
+    ];
+
+    let orderTotalCount = 5; // 5 | 10 | 15
+    let orderNextExpected = 1;
+    let orderWrongStreak = 0;
+
+    document.querySelectorAll('#order-count-bar .mode-pill[data-count]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        orderTotalCount = Number(btn.dataset.count);
+        document.querySelectorAll('#order-count-bar .mode-pill[data-count]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        initOrderGame();
+      });
+    });
+
+    document.getElementById('btn-order-shuffle').addEventListener('click', () => {
+      SoundEngine.playTone(523.25, 0.14, 'sine', 659.25);
+      initOrderGame();
+    });
+
+    document.getElementById('order-prompt-card').addEventListener('click', () => {
+      SoundEngine.speak(`Ketuk kotak angka ${NUMBER_WORDS[orderNextExpected]}!`);
+    });
+
+    function initOrderGame() {
+      orderNextExpected = 1;
+      orderWrongStreak = 0;
+
+      const numbers = Array.from({ length: orderTotalCount }, (_, idx) => idx + 1);
+
+      // Ensure shuffled order is not already strictly sorted 1..N
+      let shuffledNumbers = shuffle(numbers);
+      if (shuffledNumbers.every((num, idx) => num === idx + 1)) {
+        shuffledNumbers = [...numbers].reverse();
+      }
+
+      const boardEl = document.querySelector('#screen-order .order-board');
+      if (boardEl) {
+        boardEl.classList.toggle('count-15', orderTotalCount >= 15);
+      }
+
+      const slotsContainer = document.getElementById('order-slots');
+      const poolContainer = document.getElementById('order-pool');
+      slotsContainer.innerHTML = '';
+      poolContainer.innerHTML = '';
+
+      document.getElementById('order-next-badge').textContent = `Cari: 1`;
+      document.getElementById('order-prompt-text').textContent =
+        `Urutkan angka dari 1 sampai ${orderTotalCount}!`;
+
+      // Render top sequence slots (1..N)
+      numbers.forEach(num => {
+        const slot = document.createElement('div');
+        slot.className = 'order-slot' + (num === 1 ? ' next-target' : '');
+        slot.dataset.num = num;
+        slot.innerHTML = `<span class="slot-ghost-num">${num}</span>`;
+        slotsContainer.appendChild(slot);
+      });
+
+      // Render bottom shuffled number boxes
+      shuffledNumbers.forEach(num => {
+        const pal = TILE_PALETTES[(num - 1) % TILE_PALETTES.length];
+        const box = document.createElement('button');
+        box.className = 'order-box';
+        box.dataset.num = num;
+        box.style.setProperty('--tile-bg', pal.bg);
+        box.style.setProperty('--tile-border', pal.border);
+        box.style.setProperty('--tile-text', pal.text);
+        box.style.setProperty('--tile-shadow', pal.shadow);
+        box.innerHTML = `<span class="order-box-num">${num}</span>`;
+        box.addEventListener('click', () => handleOrderBoxTap(num, box));
+        poolContainer.appendChild(box);
+      });
+
+      SoundEngine.speak(`Ayo urutkan kotak angka dari satu sampai ${NUMBER_WORDS[orderTotalCount]}!`);
+    }
+
+    function handleOrderBoxTap(num, boxEl) {
+      if (boxEl.classList.contains('placed')) return;
+
+      if (num === orderNextExpected) {
+        orderWrongStreak = 0;
+        document.querySelectorAll('.order-box').forEach(b => b.classList.remove('hint-pulse'));
+
+        boxEl.classList.add('placed');
+
+        const targetSlot = document.querySelector(`.order-slot[data-num="${num}"]`);
+        if (targetSlot) {
+          targetSlot.classList.remove('next-target');
+          targetSlot.classList.add('filled');
+          targetSlot.innerHTML = `<span class="slot-num">${num}</span>`;
+        }
+
+        const note = SCALE_NOTES[(num - 1) % SCALE_NOTES.length];
+        SoundEngine.playTone(note, 0.24, 'triangle');
+        SoundEngine.speak(NUMBER_WORDS[num]);
+
+        orderNextExpected++;
+
+        if (orderNextExpected <= orderTotalCount) {
+          document.getElementById('order-next-badge').textContent = `Cari: ${orderNextExpected}`;
+          const nextSlot = document.querySelector(`.order-slot[data-num="${orderNextExpected}"]`);
+          if (nextSlot) nextSlot.classList.add('next-target');
+        } else {
+          document.getElementById('order-next-badge').textContent = `Selesai! ✓`;
+          document.getElementById('order-prompt-text').textContent =
+            `🎉 Hebat! Semua angka 1–${orderTotalCount} sudah urut!`;
+          setTimeout(() => {
+            SoundEngine.playSuccess();
+            triggerConfetti(32);
+            SoundEngine.speak(`Hebat sekali! Angka satu sampai ${NUMBER_WORDS[orderTotalCount]} sudah urut!`);
+            setTimeout(initOrderGame, 2200);
+          }, 420);
+        }
+      } else {
+        orderWrongStreak++;
+        boxEl.classList.remove('wrong');
+        void boxEl.offsetWidth;
+        boxEl.classList.add('wrong');
+        SoundEngine.playGentleError();
+        SoundEngine.speak(`Itu angka ${NUMBER_WORDS[num]}. Ayo cari angka ${NUMBER_WORDS[orderNextExpected]}!`);
+
+        if (orderWrongStreak >= 2) {
+          const hintBox = document.querySelector(`.order-box[data-num="${orderNextExpected}"]`);
+          if (hintBox && !hintBox.classList.contains('placed')) {
+            hintBox.classList.add('hint-pulse');
+          }
+        }
+      }
+    }
   </script>
-</body>
+  </body>
 </html>
