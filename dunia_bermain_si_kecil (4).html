@@ -1,0 +1,2466 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dunia Bermain Si Kecil</title>
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Dunia Bermain" />
+  <meta name="theme-color" content="#cbeeff" />
+  <link id="pwa-manifest" rel="manifest" />
+  <link id="pwa-icon" rel="apple-touch-icon" />
+  <script>
+    (function setupStandaloneApp() {
+      try {
+        const canvas = document.createElement('canvas');
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext('2d');
+
+        // Rounded gradient background
+        const grad = ctx.createLinearGradient(0, 0, 512, 512);
+        grad.addColorStop(0, '#4dabf7');
+        grad.addColorStop(1, '#37b24d');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(0, 0, 512, 512, 110);
+        ctx.fill();
+
+        // White inner circle
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.92)';
+        ctx.beginPath();
+        ctx.arc(256, 256, 178, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Cute red balloon icon
+        ctx.fillStyle = '#fa5252';
+        ctx.beginPath();
+        ctx.ellipse(256, 224, 86, 104, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Balloon highlight
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.45)';
+        ctx.beginPath();
+        ctx.ellipse(222, 184, 18, 34, -0.35, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Balloon knot & string
+        ctx.fillStyle = '#fa5252';
+        ctx.beginPath();
+        ctx.moveTo(256, 326);
+        ctx.lineTo(238, 346);
+        ctx.lineTo(274, 346);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.strokeStyle = '#495057';
+        ctx.lineWidth = 8;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(256, 346);
+        ctx.quadraticCurveTo(236, 382, 266, 412);
+        ctx.stroke();
+
+        const iconUrl = canvas.toDataURL('image/png');
+        document.getElementById('pwa-icon').href = iconUrl;
+
+        const manifest = {
+          name: 'Dunia Bermain Si Kecil',
+          short_name: 'Dunia Bermain',
+          start_url: window.location.href,
+          display: 'standalone',
+          orientation: 'portrait',
+          background_color: '#cbeeff',
+          theme_color: '#cbeeff',
+          icons: [
+            { src: iconUrl, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+          ]
+        };
+
+        const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+        document.getElementById('pwa-manifest').href = URL.createObjectURL(blob);
+      } catch (e) {}
+    })();
+  </script>
+  <style>
+    :root {
+      --bg-top: #cbeeff;
+      --bg-mid: #eaf8ff;
+      --bg-bottom: #dcf7d6;
+      --card-shadow: 0 10px 0 rgba(20, 50, 90, 0.14), 0 16px 28px rgba(20, 50, 90, 0.12);
+      --text-dark: #233142;
+      --primary: #ff7b54;
+      --secondary: #4dabf7;
+      --success: #40c057;
+      --warning: #fcc419;
+      --purple: #9775fa;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      height: 100dvh;
+      overflow: hidden;
+      touch-action: manipulation;
+      font-family: 'Nunito', 'Quicksand', 'Rounded Mplus 1c', 'Segoe UI', system-ui, -apple-system, sans-serif;
+      color: var(--text-dark);
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 62%, var(--bg-bottom) 100%);
+    }
+
+    /* Decorative floating clouds */
+    .clouds {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .cloud {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.85);
+      border-radius: 999px;
+      animation: drift linear infinite;
+    }
+
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: inherit;
+      border-radius: 50%;
+    }
+
+    .cloud.c1 { width: 130px; height: 44px; top: 7%; left: -150px; animation-duration: 38s; }
+    .cloud.c1::before { width: 56px; height: 56px; top: -26px; left: 18px; }
+    .cloud.c1::after { width: 42px; height: 42px; top: -18px; left: 64px; }
+
+    .cloud.c2 { width: 160px; height: 50px; top: 18%; left: -180px; animation-duration: 52s; animation-delay: -18s; opacity: 0.75; }
+    .cloud.c2::before { width: 68px; height: 68px; top: -32px; left: 26px; }
+    .cloud.c2::after { width: 52px; height: 52px; top: -22px; left: 82px; }
+
+    @keyframes drift {
+      from { transform: translateX(0); }
+      to { transform: translateX(calc(100vw + 340px)); }
+    }
+
+    /* App Shell */
+    #app {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 10px 14px 12px;
+    }
+
+    /* Top Bar */
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      min-height: 50px;
+      flex-shrink: 0;
+    }
+
+    .pill-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 16px;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      background: #ffffff;
+      color: var(--text-dark);
+      box-shadow: 0 5px 0 rgba(35, 49, 66, 0.14);
+      transition: transform 0.12s ease, box-shadow 0.12s ease;
+    }
+
+    .pill-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(35, 49, 66, 0.14);
+    }
+
+    .pill-btn.home-btn {
+      background: #ff922b;
+      color: #fff;
+      box-shadow: 0 5px 0 #d96b0b;
+    }
+
+    .pill-btn.sound-btn.muted {
+      background: #dee2e6;
+      color: #6c757d;
+    }
+
+    .screen-title {
+      font-size: clamp(1.1rem, 3.2vw, 1.65rem);
+      font-weight: 900;
+      text-align: center;
+      color: #1c3d5a;
+      text-shadow: 0 2px 0 rgba(255, 255, 255, 0.8);
+      margin: 0;
+    }
+
+    /* Screens */
+    .screen {
+      display: none;
+      flex: 1;
+      min-height: 0;
+      flex-direction: column;
+      overflow: hidden;
+      padding-top: 6px;
+    }
+
+    .screen.active {
+      display: flex;
+    }
+
+    /* Home Menu (5 Games) */
+    .hero-banner {
+      text-align: center;
+      margin: 2px 0 10px;
+      flex-shrink: 0;
+    }
+
+    .hero-banner h1 {
+      margin: 0;
+      font-size: clamp(1.5rem, 4.6vw, 2.35rem);
+      font-weight: 900;
+      color: #193b5c;
+      text-shadow: 0 3px 0 #ffffff;
+    }
+
+    .hero-banner p {
+      margin: 3px 0 0;
+      font-size: clamp(0.88rem, 2.4vw, 1.08rem);
+      font-weight: 700;
+      color: #3d5a73;
+    }
+
+    .menu-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      padding: 2px 2px 8px;
+    }
+
+    .menu-card {
+      border: 4px solid #ffffff;
+      border-radius: 26px;
+      padding: 10px 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      cursor: pointer;
+      box-shadow: var(--card-shadow);
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .menu-card:active {
+      transform: scale(0.95);
+    }
+
+    .menu-card.c-animals { background: linear-gradient(145deg, #ffe066, #fab005); }
+    .menu-card.c-balloons { background: linear-gradient(145deg, #ff8787, #fa5252); color: #fff; }
+    .menu-card.c-vehicles { background: linear-gradient(145deg, #74c0fc, #228be6); color: #fff; }
+    .menu-card.c-counting { background: linear-gradient(145deg, #8ce99a, #37b24d); color: #fff; }
+    .menu-card.c-concepts {
+      background: linear-gradient(145deg, #b197fc, #7950f2);
+      color: #fff;
+      grid-column: 1 / -1;
+      flex-direction: row;
+      justify-content: center;
+      gap: 16px;
+      padding: 10px 18px;
+    }
+
+    .menu-card.c-concepts .menu-text-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+    }
+
+    .menu-icon {
+      width: clamp(50px, 11vw, 82px);
+      height: clamp(50px, 11vw, 82px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.92);
+      border-radius: 20px;
+      padding: 8px;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.1);
+      flex-shrink: 0;
+    }
+
+    .menu-card h2 {
+      margin: 0;
+      font-size: clamp(1.02rem, 3vw, 1.4rem);
+      font-weight: 900;
+      text-align: center;
+    }
+
+    .menu-card.c-concepts h2,
+    .menu-card.c-concepts span {
+      text-align: left;
+    }
+
+    .menu-card span {
+      font-size: clamp(0.76rem, 2.1vw, 0.95rem);
+      font-weight: 700;
+      opacity: 0.95;
+      text-align: center;
+    }
+
+    /* Shared Option / Level Bar */
+    .mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+      flex-shrink: 0;
+    }
+
+    .mode-pill {
+      border: 3px solid #fff;
+      border-radius: 999px;
+      padding: 6px 13px;
+      font-size: clamp(0.8rem, 2.3vw, 0.95rem);
+      font-weight: 800;
+      cursor: pointer;
+      background: #e9ecef;
+      color: #495057;
+      transition: transform 0.1s ease, background 0.15s ease;
+    }
+
+    .mode-pill:active {
+      transform: scale(0.95);
+    }
+
+    .mode-pill.active {
+      background: #339af0;
+      color: #fff;
+      box-shadow: 0 4px 0 #1864ab;
+    }
+
+    .mode-pill.green.active {
+      background: #37b24d;
+      box-shadow: 0 4px 0 #2b8a3e;
+    }
+
+    .mode-pill.purple.active {
+      background: #7950f2;
+      box-shadow: 0 4px 0 #5f3dc4;
+    }
+
+    .mode-pill.orange {
+      background: #fff3bf;
+      color: #d9480f;
+      border-color: #ffd43b;
+    }
+
+    /* Game 1: Animals */
+    .guess-prompt {
+      display: none;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      background: #ffffff;
+      border: 4px solid #ffd43b;
+      border-radius: 24px;
+      padding: 8px 18px;
+      margin-bottom: 10px;
+      box-shadow: 0 6px 0 rgba(0, 0, 0, 0.08);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .guess-prompt.visible {
+      display: flex;
+    }
+
+    .guess-hint-icon {
+      width: 48px;
+      height: 48px;
+      background: #fff9db;
+      border-radius: 14px;
+      padding: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .guess-text {
+      font-size: clamp(1.1rem, 3vw, 1.35rem);
+      font-weight: 900;
+      color: #1c3d5a;
+    }
+
+    .animal-grid {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      padding-bottom: 6px;
+    }
+
+    @media (max-width: 600px) {
+      .animal-grid {
+        grid-template-columns: repeat(2, 1fr);
+        overflow-y: auto;
+      }
+    }
+
+    .animal-card {
+      background: #ffffff;
+      border: 4px solid #fff;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 8px;
+      cursor: pointer;
+      box-shadow: 0 7px 0 rgba(28, 61, 90, 0.12);
+      transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s;
+    }
+
+    .animal-card:active {
+      transform: scale(0.93);
+    }
+
+    .animal-card.bounce {
+      animation: popBounce 0.55s ease;
+      border-color: #fcc419;
+      background: #fff9db;
+    }
+
+    .animal-card.shake {
+      animation: gentleShake 0.4s ease;
+      border-color: #ffa8a8;
+    }
+
+    .animal-svg {
+      width: clamp(58px, 11vw, 84px);
+      height: clamp(58px, 11vw, 84px);
+    }
+
+    .animal-name {
+      margin-top: 4px;
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      font-weight: 900;
+      color: #233142;
+    }
+
+    .animal-sound {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: #f76707;
+    }
+
+    /* Game 2: Balloons */
+    .balloon-hud {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    .score-badge {
+      background: #ffffff;
+      border-radius: 999px;
+      padding: 8px 18px;
+      font-size: 1.15rem;
+      font-weight: 900;
+      color: #e03131;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.1);
+    }
+
+    .balloon-stage {
+      flex: 1;
+      min-height: 0;
+      position: relative;
+      background: rgba(255, 255, 255, 0.42);
+      border: 4px solid rgba(255, 255, 255, 0.85);
+      border-radius: 30px;
+      overflow: hidden;
+      touch-action: none;
+    }
+
+    .balloon {
+      position: absolute;
+      width: 84px;
+      height: 104px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transform-origin: center;
+      will-change: transform, top;
+    }
+
+    .balloon-body {
+      width: 76px;
+      height: 92px;
+      border-radius: 50% 50% 50% 50% / 44% 44% 56% 56%;
+      position: relative;
+      box-shadow: inset -10px -10px 18px rgba(0, 0, 0, 0.16), inset 10px 10px 18px rgba(255, 255, 255, 0.45);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .balloon-body::after {
+      content: '';
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 14px;
+      height: 10px;
+      background: inherit;
+      clip-path: polygon(50% 100%, 0 0, 100% 0);
+    }
+
+    .balloon-string {
+      position: absolute;
+      bottom: -36px;
+      left: 50%;
+      width: 3px;
+      height: 30px;
+      background: rgba(80, 80, 80, 0.45);
+      transform: translateX(-50%);
+    }
+
+    .pop-word {
+      position: absolute;
+      font-size: 1.4rem;
+      font-weight: 900;
+      pointer-events: none;
+      text-shadow: 0 2px 0 #fff;
+      animation: floatUpFade 0.85s ease-out forwards;
+    }
+
+    /* Game 3: Shadow Match */
+    .match-instruction {
+      text-align: center;
+      background: #ffffff;
+      border-radius: 18px;
+      padding: 7px 14px;
+      font-size: clamp(0.9rem, 2.5vw, 1.12rem);
+      font-weight: 800;
+      color: #1c3d5a;
+      box-shadow: 0 4px 0 rgba(0, 0, 0, 0.08);
+      margin-bottom: 8px;
+      flex-shrink: 0;
+    }
+
+    .match-board {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-evenly;
+      gap: 8px;
+      padding: 2px 0;
+      overflow: hidden;
+    }
+
+    .match-divider {
+      height: 3px;
+      background: rgba(255, 255, 255, 0.75);
+      border-radius: 99px;
+      margin: 0 12px;
+    }
+
+    .match-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      align-items: center;
+      justify-items: center;
+    }
+
+    .match-row.cols-4 {
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .match-row.cols-6 {
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .draggable-item, .shadow-slot {
+      width: 100%;
+      max-width: 150px;
+      aspect-ratio: 1 / 1;
+      max-height: 145px;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+
+    .match-row.cols-4 .draggable-item,
+    .match-row.cols-4 .shadow-slot {
+      max-width: 120px;
+      max-height: 120px;
+      border-radius: 20px;
+    }
+
+    .match-row.cols-6 .draggable-item,
+    .match-row.cols-6 .shadow-slot {
+      aspect-ratio: auto;
+      height: clamp(68px, 12.5vh, 96px);
+      max-width: 140px;
+      border-radius: 18px;
+      padding: 4px;
+    }
+
+    .draggable-item {
+      background: #ffffff;
+      border: 4px solid #74c0fc;
+      box-shadow: 0 6px 0 rgba(34, 139, 230, 0.22);
+      cursor: pointer;
+      touch-action: none;
+      position: relative;
+      z-index: 5;
+    }
+
+    .draggable-item.selected {
+      border-color: #ff922b;
+      background: #fff4e6;
+      transform: scale(1.06);
+      box-shadow: 0 8px 0 rgba(255, 146, 43, 0.3);
+    }
+
+    .draggable-item.matched {
+      opacity: 0.22;
+      pointer-events: none;
+      transform: scale(0.88);
+    }
+
+    .shadow-slot {
+      background: rgba(255, 255, 255, 0.68);
+      border: 4px dashed #748ffc;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .shadow-slot.hint-pulse {
+      border-color: #ff922b;
+      background: #fff9db;
+    }
+
+    .shadow-slot.filled {
+      background: #ebfbee;
+      border: 4px solid #40c057;
+      box-shadow: 0 6px 0 rgba(64, 192, 87, 0.22);
+    }
+
+    .shadow-slot .silhouette svg {
+      filter: brightness(0) opacity(0.32);
+    }
+
+    .match-svg {
+      width: clamp(50px, 12vw, 84px);
+      height: clamp(50px, 12vw, 84px);
+    }
+
+    .match-row.cols-6 .match-svg {
+      width: clamp(42px, 8.5vh, 60px);
+      height: clamp(42px, 8.5vh, 60px);
+    }
+
+    .match-label {
+      margin-top: 2px;
+      font-size: clamp(0.76rem, 2.1vw, 0.98rem);
+      font-weight: 800;
+      text-align: center;
+      line-height: 1.1;
+    }
+
+    /* Game 4: Counting 1–20 + Multiple Choice Quiz */
+    .count-header {
+      text-align: center;
+      background: #ffffff;
+      border-radius: 20px;
+      padding: 8px 14px;
+      margin-bottom: 8px;
+      box-shadow: 0 5px 0 rgba(0, 0, 0, 0.08);
+      flex-shrink: 0;
+    }
+
+    .count-header h3 {
+      margin: 0;
+      font-size: clamp(1rem, 2.9vw, 1.38rem);
+      font-weight: 900;
+      color: #2b8a3e;
+    }
+
+    .count-progress {
+      margin-top: 3px;
+      font-size: 0.94rem;
+      font-weight: 800;
+      color: #5c7cfa;
+    }
+
+    .count-arena {
+      flex: 1;
+      min-height: 0;
+      background: rgba(255, 255, 255, 0.74);
+      border: 4px solid #ffffff;
+      border-radius: 26px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      align-content: center;
+      gap: clamp(10px, 2.8vw, 22px);
+      padding: 12px;
+      overflow-y: auto;
+    }
+
+    .count-arena.grid-5 {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      justify-items: center;
+      align-content: center;
+      gap: clamp(8px, 2vw, 16px);
+    }
+
+    .count-item {
+      width: clamp(84px, 20vw, 126px);
+      height: clamp(84px, 20vw, 126px);
+      background: #ffffff;
+      border: 4px solid #ffd43b;
+      border-radius: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      cursor: pointer;
+      box-shadow: 0 6px 0 rgba(250, 176, 5, 0.25);
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .count-arena.size-md .count-item {
+      width: clamp(56px, 15vw, 94px);
+      height: clamp(56px, 15vw, 94px);
+      border-radius: 20px;
+    }
+
+    .count-arena.size-sm .count-item {
+      width: clamp(50px, 13.5vw, 76px);
+      height: clamp(50px, 13.5vw, 76px);
+      border-radius: 16px;
+      border-width: 3px;
+      box-shadow: 0 4px 0 rgba(250, 176, 5, 0.25);
+    }
+
+    .count-item:active {
+      transform: scale(0.92);
+    }
+
+    .count-item.counted {
+      border-color: #40c057;
+      background: #ebfbee;
+      animation: popBounce 0.4s ease;
+    }
+
+    .count-badge {
+      position: absolute;
+      top: -9px;
+      right: -9px;
+      min-width: 34px;
+      height: 34px;
+      padding: 0 6px;
+      border-radius: 999px;
+      background: #ff6b6b;
+      color: #ffffff;
+      font-size: 1.15rem;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2.5px solid #ffffff;
+      box-shadow: 0 3px 0 rgba(0, 0, 0, 0.18);
+      animation: popBounce 0.3s ease;
+    }
+
+    .count-arena.size-sm .count-badge {
+      top: -7px;
+      right: -7px;
+      min-width: 26px;
+      height: 26px;
+      padding: 0 4px;
+      font-size: 0.88rem;
+      border-width: 2px;
+    }
+
+    .count-svg {
+      width: 68%;
+      height: 68%;
+    }
+
+    .count-quiz-panel {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      background: #ffffff;
+      border: 4px solid #ffd43b;
+      border-radius: 24px;
+      padding: 10px 12px 12px;
+      margin-top: 8px;
+      box-shadow: 0 8px 20px rgba(28, 61, 90, 0.14);
+      flex-shrink: 0;
+      animation: popBounce 0.4s ease;
+    }
+
+    .count-quiz-panel.visible {
+      display: flex;
+    }
+
+    .quiz-question {
+      font-size: clamp(1rem, 2.8vw, 1.25rem);
+      font-weight: 900;
+      color: #1c3d5a;
+      margin-bottom: 8px;
+      text-align: center;
+    }
+
+    .quiz-options {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .quiz-choice-btn {
+      border: 4px solid #74c0fc;
+      border-radius: 20px;
+      background: #e7f5ff;
+      color: #1864ab;
+      font-size: clamp(1.4rem, 4.5vw, 1.95rem);
+      font-weight: 900;
+      padding: 10px 6px;
+      cursor: pointer;
+      box-shadow: 0 5px 0 rgba(24, 100, 171, 0.22);
+      transition: transform 0.12s ease, background 0.15s ease;
+    }
+
+    .quiz-choice-btn:active {
+      transform: translateY(4px);
+      box-shadow: 0 1px 0 rgba(24, 100, 171, 0.22);
+    }
+
+    .quiz-choice-btn.wrong {
+      background: #ffe3e3;
+      border-color: #ff6b6b;
+      color: #c92a2a;
+      animation: gentleShake 0.4s ease;
+    }
+
+    .quiz-choice-btn.correct {
+      background: #40c057;
+      border-color: #2b8a3e;
+      color: #ffffff;
+      box-shadow: 0 5px 0 #2b8a3e;
+      animation: popBounce 0.45s ease;
+    }
+
+    /* =========================================================
+       GAME 5: KECIL BESAR, ATAS BAWAH, DI DALAM DI LUAR
+       Always Side-by-Side (Left & Right) on All Screens
+       ========================================================= */
+    .concept-prompt-card {
+      background: #ffffff;
+      border: 4px solid #b197fc;
+      border-radius: 22px;
+      padding: 8px 12px;
+      margin-bottom: 8px;
+      box-shadow: 0 5px 0 rgba(121, 80, 242, 0.16);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .concept-tag {
+      background: #f3f0ff;
+      color: #5f3dc4;
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 5px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .concept-question-text {
+      flex: 1;
+      text-align: center;
+      font-size: clamp(1rem, 3vw, 1.38rem);
+      font-weight: 900;
+      color: #1c3d5a;
+      line-height: 1.25;
+    }
+
+    .concept-arena {
+      flex: 1;
+      min-height: 0;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(10px, 2.6vw, 22px);
+      align-items: center;
+      padding: 4px 2px 8px;
+    }
+
+    .concept-choice-card {
+      width: 100%;
+      height: 100%;
+      min-height: 0;
+      max-height: 360px;
+      background: #ffffff;
+      border: 5px solid #ffffff;
+      border-radius: 28px;
+      padding: 10px 8px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      cursor: pointer;
+      box-shadow: 0 8px 0 rgba(28, 61, 90, 0.14), 0 12px 22px rgba(28, 61, 90, 0.1);
+      transition: transform 0.16s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.2s, background 0.2s;
+    }
+
+    .concept-choice-card:active {
+      transform: scale(0.95);
+    }
+
+    .concept-choice-card.correct {
+      border-color: #40c057;
+      background: #ebfbee;
+      animation: popBounce 0.5s ease;
+    }
+
+    .concept-choice-card.wrong {
+      border-color: #ff6b6b;
+      background: #fff5f5;
+      animation: gentleShake 0.42s ease;
+    }
+
+    .concept-visual {
+      width: 100%;
+      max-width: 195px;
+      max-height: 70%;
+      aspect-ratio: 1 / 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .concept-visual svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .concept-reveal-label {
+      min-height: 26px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: clamp(0.78rem, 2.4vw, 1.1rem);
+      font-weight: 900;
+      color: #2b8a3e;
+      background: #d3f9d8;
+      text-align: center;
+      opacity: 0;
+      transform: translateY(4px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    .concept-choice-card.correct .concept-reveal-label {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Confetti Layer */
+    #confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      animation: confettiFall 1.3s ease-out forwards;
+    }
+
+    @keyframes popBounce {
+      0% { transform: scale(1); }
+      35% { transform: scale(1.12); }
+      70% { transform: scale(0.96); }
+      100% { transform: scale(1); }
+    }
+
+    @keyframes gentleShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-8px); }
+      75% { transform: translateX(8px); }
+    }
+
+    @keyframes floatUpFade {
+      0% { opacity: 1; transform: translateY(0) scale(0.9); }
+      100% { opacity: 0; transform: translateY(-55px) scale(1.2); }
+    }
+
+    @keyframes confettiFall {
+      0% { opacity: 1; transform: translate(0, 0) rotate(0deg) scale(1); }
+      100% { opacity: 0; transform: translate(var(--dx), var(--dy)) rotate(540deg) scale(0.6); }
+    }
+  </style>
+</head>
+<body>
+  <div class="clouds">
+    <div class="cloud c1"></div>
+    <div class="cloud c2"></div>
+  </div>
+
+  <div id="confetti-layer"></div>
+
+  <div id="app">
+    <header class="topbar">
+      <button id="btn-home" class="pill-btn home-btn" style="visibility: hidden;" aria-label="Kembali ke Menu">
+        🏠 Menu
+      </button>
+      <h2 id="header-title" class="screen-title">Dunia Bermain Si Kecil</h2>
+      <button id="btn-sound" class="pill-btn sound-btn" aria-label="Suara">
+        🔊 Suara
+      </button>
+    </header>
+
+    <!-- HOME SCREEN -->
+    <section id="screen-home" class="screen active">
+      <div class="hero-banner">
+        <h1>🎈 Dunia Bermain Si Kecil</h1>
+        <p>Sentuh gambar di bawah untuk mulai bermain!</p>
+      </div>
+      <div class="menu-grid">
+        <button class="menu-card c-animals" data-target="animals">
+          <div class="menu-icon" id="menu-icon-animals"></div>
+          <h2>Kenal Hewan</h2>
+          <span>Suara & Tebak Hewan</span>
+        </button>
+
+        <button class="menu-card c-balloons" data-target="balloons">
+          <div class="menu-icon" id="menu-icon-balloons"></div>
+          <h2>Letuskan Balon</h2>
+          <span>Belajar Warna Ceria</span>
+        </button>
+
+        <button class="menu-card c-vehicles" data-target="vehicles">
+          <div class="menu-icon" id="menu-icon-vehicles"></div>
+          <h2>Gambar & Bayangan</h2>
+          <span>Mudah – Tantangan</span>
+        </button>
+
+        <button class="menu-card c-counting" data-target="counting">
+          <div class="menu-icon" id="menu-icon-counting"></div>
+          <h2>Berhitung 1–20</h2>
+          <span>Hitung & Pilih Angka</span>
+        </button>
+
+        <button class="menu-card c-concepts" data-target="concepts">
+          <div class="menu-icon" id="menu-icon-concepts"></div>
+          <div class="menu-text-wrap">
+            <h2>Kecil Besar & Posisi</h2>
+            <span>Kecil–Besar, Atas–Bawah, Di Dalam–Di Luar</span>
+          </div>
+        </button>
+      </div>
+    </section>
+
+    <!-- GAME 1: ANIMALS -->
+    <section id="screen-animals" class="screen">
+      <div class="mode-bar">
+        <button id="mode-learn" class="mode-pill active">🎵 Mode Belajar</button>
+        <button id="mode-guess" class="mode-pill">❓ Mode Tebak</button>
+      </div>
+      <div id="guess-prompt" class="guess-prompt" title="Ketuk untuk dengar ulang">
+        <div id="guess-hint-icon" class="guess-hint-icon"></div>
+        <div id="guess-text" class="guess-text">Cari hewan ini!</div>
+        <span style="font-size:1.3rem;">🔊</span>
+      </div>
+      <div id="animal-grid" class="animal-grid"></div>
+    </section>
+
+    <!-- GAME 2: BALLOONS -->
+    <section id="screen-balloons" class="screen">
+      <div class="balloon-hud">
+        <div class="score-badge">⭐ Balon: <span id="balloon-count">0</span></div>
+        <button id="btn-more-balloons" class="pill-btn" style="background:#ffd43b;">🎈 Tambah Balon</button>
+      </div>
+      <div id="balloon-stage" class="balloon-stage"></div>
+    </section>
+
+    <!-- GAME 3: SHADOW MATCH (WITH DIFFICULTY OPTIONS) -->
+    <section id="screen-vehicles" class="screen">
+      <div class="mode-bar" id="shadow-level-bar">
+        <button class="mode-pill active" data-level="easy">⭐ Mudah (3)</button>
+        <button class="mode-pill" data-level="medium">⭐⭐ Sedang (4)</button>
+        <button class="mode-pill" data-level="hard">🏆 Tantangan (6)</button>
+      </div>
+      <div id="match-instruction" class="match-instruction">
+        Sentuh gambar di atas, lalu sentuh bayangannya di bawah!
+      </div>
+      <div class="match-board">
+        <div id="match-top-row" class="match-row"></div>
+        <div class="match-divider"></div>
+        <div id="match-bottom-row" class="match-row"></div>
+      </div>
+    </section>
+
+    <!-- GAME 4: COUNTING 1-20 + MULTIPLE CHOICE -->
+    <section id="screen-counting" class="screen">
+      <div class="mode-bar" id="count-range-bar">
+        <button class="mode-pill green active" data-range="1-5">1–5</button>
+        <button class="mode-pill green" data-range="1-10">1–10</button>
+        <button class="mode-pill green" data-range="1-20">1–20</button>
+        <button class="mode-pill orange" id="btn-count-random">🎲 Soal Acak</button>
+      </div>
+      <div class="count-header">
+        <h3 id="count-prompt">Ketuk setiap buah untuk berhitung!</h3>
+        <div id="count-progress" class="count-progress">Sudah dihitung: 0</div>
+      </div>
+      <div id="count-arena" class="count-arena"></div>
+      <div id="count-quiz-panel" class="count-quiz-panel">
+        <div id="quiz-question" class="quiz-question">Ada berapa semuanya? Pilih angkanya!</div>
+        <div id="quiz-options" class="quiz-options"></div>
+      </div>
+    </section>
+
+    <!-- GAME 5: KECIL BESAR, ATAS BAWAH, DI DALAM DI LUAR -->
+    <section id="screen-concepts" class="screen">
+      <div class="mode-bar" id="concept-filter-bar">
+        <button class="mode-pill purple active" data-cat="all">🎲 Campur</button>
+        <button class="mode-pill purple" data-cat="size">🐘 Kecil / Besar</button>
+        <button class="mode-pill purple" data-cat="vertical">⬆️ Atas / Bawah</button>
+        <button class="mode-pill purple" data-cat="containment">📦 Dalam / Luar</button>
+      </div>
+      <div id="concept-prompt-card" class="concept-prompt-card" title="Ketuk untuk dengar ulang">
+        <span id="concept-tag" class="concept-tag">Kecil / Besar</span>
+        <div id="concept-question-text" class="concept-question-text">Sentuh gambar yang sesuai!</div>
+        <span style="font-size:1.35rem;">🔊</span>
+      </div>
+      <div id="concept-arena" class="concept-arena"></div>
+    </section>
+  </div>
+
+  <script>
+    /* =========================================================
+       1. AUDIO & INDONESIAN SPEECH ENGINE (OFFLINE READY)
+       ========================================================= */
+    const SoundEngine = (() => {
+      let ctx = null;
+      let enabled = true;
+
+      function ensureCtx() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      function speak(text) {
+        if (!enabled || !('speechSynthesis' in window)) return;
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(text);
+          utter.lang = 'id-ID';
+          utter.rate = 0.94;
+          utter.pitch = 1.14;
+          window.speechSynthesis.speak(utter);
+        } catch (e) {}
+      }
+
+      function playTone(freq, duration = 0.22, type = 'sine', slideTo = null, delay = 0) {
+        if (!enabled) return;
+        const c = ensureCtx();
+        if (!c) return;
+        const now = c.currentTime + delay;
+        const osc = c.createOscillator();
+        const gain = c.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, now);
+        if (slideTo) {
+          osc.frequency.exponentialRampToValueAtTime(slideTo, now + duration);
+        }
+        gain.gain.setValueAtTime(0.001, now);
+        gain.gain.linearRampToValueAtTime(0.24, now + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + duration);
+        osc.connect(gain);
+        gain.connect(c.destination);
+        osc.start(now);
+        osc.stop(now + duration + 0.02);
+      }
+
+      function playPop() {
+        playTone(320, 0.11, 'sine', 780, 0);
+      }
+
+      function playSuccess() {
+        const notes = [523.25, 659.25, 783.99, 1046.5];
+        notes.forEach((n, i) => playTone(n, 0.22, 'triangle', null, i * 0.09));
+      }
+
+      function playGentleError() {
+        playTone(260, 0.18, 'sine', 210, 0);
+      }
+
+      function playAnimalFx(id) {
+        switch (id) {
+          case 'kucing':
+            playTone(540, 0.35, 'triangle', 760, 0);
+            playTone(760, 0.35, 'triangle', 460, 0.22);
+            break;
+          case 'anjing':
+            playTone(340, 0.12, 'sawtooth', 260, 0);
+            playTone(380, 0.14, 'sawtooth', 240, 0.18);
+            break;
+          case 'sapi':
+            playTone(155, 0.65, 'sawtooth', 130, 0);
+            break;
+          case 'bebek':
+            playTone(460, 0.14, 'square', 380, 0);
+            playTone(460, 0.16, 'square', 360, 0.18);
+            break;
+          case 'singa':
+            playTone(140, 0.55, 'sawtooth', 85, 0);
+            break;
+          case 'katak':
+            playTone(240, 0.12, 'square', 420, 0);
+            playTone(260, 0.14, 'square', 450, 0.16);
+            break;
+          case 'gajah':
+            playTone(320, 0.45, 'sawtooth', 680, 0);
+            break;
+          case 'ayam':
+            playTone(440, 0.12, 'triangle', 554, 0);
+            playTone(554, 0.12, 'triangle', 659, 0.14);
+            playTone(659, 0.32, 'triangle', 587, 0.28);
+            break;
+        }
+      }
+
+      function playVehicleFx(id) {
+        switch (id) {
+          case 'mobil':
+            playTone(420, 0.14, 'square', 420, 0);
+            playTone(420, 0.2, 'square', 420, 0.18);
+            break;
+          case 'bus':
+          case 'kapal':
+            playTone(240, 0.32, 'sawtooth', 230, 0);
+            break;
+          case 'pesawat':
+          case 'roket':
+            playTone(220, 0.5, 'sine', 540, 0);
+            break;
+          default:
+            playTone(587.33, 0.2, 'sine', 880, 0);
+        }
+      }
+
+      function toggle() {
+        enabled = !enabled;
+        if (!enabled && 'speechSynthesis' in window) {
+          window.speechSynthesis.cancel();
+        }
+        return enabled;
+      }
+
+      return {
+        ensureCtx,
+        speak,
+        playTone,
+        playPop,
+        playSuccess,
+        playGentleError,
+        playAnimalFx,
+        playVehicleFx,
+        toggle,
+        isEnabled: () => enabled
+      };
+    })();
+
+    /* =========================================================
+       2. CUSTOM SVG ILLUSTRATIONS
+       ========================================================= */
+    const SVGS = {
+      /* Animals */
+      kucing: `<svg viewBox="0 0 100 100"><polygon points="20,42 28,14 45,32" fill="#ffa94d"/><polygon points="80,42 72,14 55,32" fill="#ffa94d"/><circle cx="50" cy="56" r="32" fill="#ffc078"/><circle cx="39" cy="50" r="4.5" fill="#233142"/><circle cx="61" cy="50" r="4.5" fill="#233142"/><polygon points="46,58 54,58 50,63" fill="#ff6b6b"/><path d="M42,66 Q50,73 58,66" stroke="#233142" stroke-width="3" fill="none" stroke-linecap="round"/><line x1="16" y1="56" x2="32" y2="58" stroke="#233142" stroke-width="2.5"/><line x1="84" y1="56" x2="68" y2="58" stroke="#233142" stroke-width="2.5"/></svg>`,
+      anjing: `<svg viewBox="0 0 100 100"><ellipse cx="22" cy="54" rx="11" ry="22" fill="#8d5524"/><ellipse cx="78" cy="54" rx="11" ry="22" fill="#8d5524"/><circle cx="50" cy="54" r="31" fill="#c68642"/><ellipse cx="50" cy="64" rx="16" ry="12" fill="#f1c27d"/><circle cx="39" cy="48" r="4.5" fill="#233142"/><circle cx="61" cy="48" r="4.5" fill="#233142"/><ellipse cx="50" cy="58" rx="6" ry="4.5" fill="#233142"/><path d="M44,68 Q50,74 56,68" stroke="#233142" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+      sapi: `<svg viewBox="0 0 100 100"><path d="M26,28 Q20,16 32,22" stroke="#fab005" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M74,28 Q80,16 68,22" stroke="#fab005" stroke-width="6" fill="none" stroke-linecap="round"/><circle cx="50" cy="52" r="31" fill="#ffffff" stroke="#dee2e6" stroke-width="2"/><circle cx="34" cy="40" r="9" fill="#343a40"/><ellipse cx="50" cy="66" rx="22" ry="14" fill="#ffccd5"/><circle cx="40" cy="47" r="4" fill="#233142"/><circle cx="60" cy="47" r="4" fill="#233142"/><circle cx="43" cy="66" r="3" fill="#a61e4d"/><circle cx="57" cy="66" r="3" fill="#a61e4d"/></svg>`,
+      bebek: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="31" fill="#ffe066"/><circle cx="39" cy="44" r="4.5" fill="#233142"/><circle cx="61" cy="44" r="4.5" fill="#233142"/><ellipse cx="50" cy="60" rx="18" ry="10" fill="#ff922b"/><path d="M36,60 Q50,66 64,60" stroke="#d9480f" stroke-width="2.5" fill="none"/></svg>`,
+      singa: `<svg viewBox="0 0 100 100"><circle cx="50" cy="52" r="39" fill="#d9480f"/><circle cx="50" cy="52" r="27" fill="#ffd43b"/><circle cx="40" cy="47" r="4" fill="#233142"/><circle cx="60" cy="47" r="4" fill="#233142"/><polygon points="45,55 55,55 50,61" fill="#862e08"/><path d="M42,65 Q50,72 58,65" stroke="#233142" stroke-width="3" fill="none" stroke-linecap="round"/></svg>`,
+      katak: `<svg viewBox="0 0 100 100"><circle cx="34" cy="30" r="12" fill="#51cf66"/><circle cx="66" cy="30" r="12" fill="#51cf66"/><circle cx="34" cy="30" r="6" fill="#fff"/><circle cx="66" cy="30" r="6" fill="#fff"/><circle cx="34" cy="30" r="3" fill="#233142"/><circle cx="66" cy="30" r="3" fill="#233142"/><ellipse cx="50" cy="58" rx="34" ry="26" fill="#51cf66"/><path d="M32,62 Q50,76 68,62" stroke="#2b8a3e" stroke-width="4" fill="none" stroke-linecap="round"/></svg>`,
+      gajah: `<svg viewBox="0 0 100 100"><ellipse cx="20" cy="52" rx="14" ry="22" fill="#adb5bd"/><ellipse cx="80" cy="52" rx="14" ry="22" fill="#adb5bd"/><circle cx="50" cy="50" r="28" fill="#ced4da"/><circle cx="40" cy="44" r="4" fill="#233142"/><circle cx="60" cy="44" r="4" fill="#233142"/><path d="M46,54 L46,78 Q46,86 56,84" stroke="#adb5bd" stroke-width="11" fill="none" stroke-linecap="round"/></svg>`,
+      ayam: `<svg viewBox="0 0 100 100"><path d="M42,22 Q50,10 58,22" fill="#fa5252"/><circle cx="50" cy="54" r="30" fill="#fff9db" stroke="#ffe066" stroke-width="3"/><circle cx="39" cy="48" r="4" fill="#233142"/><circle cx="61" cy="48" r="4" fill="#233142"/><polygon points="43,56 57,56 50,67" fill="#ff922b"/></svg>`,
+
+      /* Vehicles, Shapes & Objects */
+      mobil: `<svg viewBox="0 0 100 100"><rect x="14" y="46" width="72" height="24" rx="10" fill="#fa5252"/><path d="M28,46 L36,28 L64,28 L72,46 Z" fill="#ff8787"/><rect x="38" y="32" width="24" height="12" rx="3" fill="#e7f5ff"/><circle cx="30" cy="72" r="10" fill="#233142"/><circle cx="70" cy="72" r="10" fill="#233142"/><circle cx="30" cy="72" r="4" fill="#ced4da"/><circle cx="70" cy="72" r="4" fill="#ced4da"/></svg>`,
+      bus: `<svg viewBox="0 0 100 100"><rect x="14" y="28" width="72" height="42" rx="10" fill="#fcc419"/><rect x="22" y="35" width="16" height="14" rx="3" fill="#e7f5ff"/><rect x="42" y="35" width="16" height="14" rx="3" fill="#e7f5ff"/><rect x="62" y="35" width="16" height="14" rx="3" fill="#e7f5ff"/><circle cx="30" cy="72" r="10" fill="#233142"/><circle cx="70" cy="72" r="10" fill="#233142"/></svg>`,
+      pesawat: `<svg viewBox="0 0 100 100"><path d="M14,54 L42,46 L48,20 L58,20 L56,46 L82,48 L88,40 L92,40 L88,56 L56,58 L58,80 L48,80 L42,58 L14,58 Z" fill="#339af0"/></svg>`,
+      roket: `<svg viewBox="0 0 100 100"><path d="M50,12 C64,26 68,48 64,68 L36,68 C32,48 36,26 50,12 Z" fill="#ff6b6b"/><polygon points="36,54 20,72 36,68" fill="#fcc419"/><polygon points="64,54 80,72 64,68" fill="#fcc419"/><circle cx="50" cy="42" r="9" fill="#e7f5ff" stroke="#339af0" stroke-width="3"/><polygon points="42,68 58,68 50,86" fill="#ff922b"/></svg>`,
+      kapal: `<svg viewBox="0 0 100 100"><polygon points="48,18 48,54 22,54" fill="#ffd43b"/><polygon points="52,24 52,54 78,54" fill="#ff8787"/><polygon points="14,58 86,58 74,78 26,78" fill="#228be6"/></svg>`,
+      helikopter: `<svg viewBox="0 0 100 100"><rect x="24" y="22" width="56" height="6" rx="3" fill="#495057"/><rect x="49" y="26" width="6" height="14" fill="#495057"/><ellipse cx="54" cy="52" rx="26" ry="18" fill="#20c997"/><rect x="12" y="48" width="22" height="8" rx="4" fill="#20c997"/><rect x="10" y="40" width="6" height="22" rx="3" fill="#495057"/><path d="M36,76 L72,76" stroke="#495057" stroke-width="5" stroke-linecap="round"/></svg>`,
+      bintang: `<svg viewBox="0 0 100 100"><polygon points="50,12 61,38 89,40 68,58 74,86 50,71 26,86 32,58 11,40 39,38" fill="#fcc419"/></svg>`,
+      hati: `<svg viewBox="0 0 100 100"><path d="M50,84 C20,64 12,44 26,28 C36,18 46,24 50,34 C54,24 64,18 74,28 C88,44 80,64 50,84 Z" fill="#ff6b6b"/></svg>`,
+      rumah: `<svg viewBox="0 0 100 100"><polygon points="50,16 14,48 86,48" fill="#fa5252"/><rect x="24" y="48" width="52" height="36" rx="4" fill="#ffe066"/><rect x="43" y="60" width="14" height="24" fill="#8d5524"/></svg>`,
+      payung: `<svg viewBox="0 0 100 100"><path d="M16,52 C16,28 84,28 84,52 Z" fill="#9775fa"/><path d="M50,52 L50,76 C50,84 40,84 40,78" stroke="#495057" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`,
+      bulan: `<svg viewBox="0 0 100 100"><path d="M62,16 C38,18 22,38 26,62 C30,82 50,92 70,84 C52,82 40,66 42,46 C44,32 52,22 62,16 Z" fill="#fcc419"/></svg>`,
+      pohon: `<svg viewBox="0 0 100 100"><rect x="43" y="58" width="14" height="26" rx="3" fill="#8d5524"/><circle cx="50" cy="40" r="24" fill="#40c057"/><circle cx="34" cy="48" r="16" fill="#51cf66"/><circle cx="66" cy="48" r="16" fill="#51cf66"/></svg>`,
+
+      /* Fruits & Items for Counting */
+      apel: `<svg viewBox="0 0 100 100"><path d="M50,24 Q58,12 66,18 Q58,26 50,24" fill="#40c057"/><rect x="48" y="16" width="4" height="12" rx="2" fill="#8d5524"/><path d="M50,28 C30,24 18,42 22,64 C26,82 42,88 50,82 C58,88 74,82 78,64 C82,42 70,24 50,28 Z" fill="#fa5252"/><ellipse cx="36" cy="44" rx="5" ry="10" fill="rgba(255,255,255,0.45)" transform="rotate(-20 36 44)"/></svg>`,
+      jeruk: `<svg viewBox="0 0 100 100"><path d="M50,22 Q62,12 70,20 Q60,28 50,22" fill="#40c057"/><circle cx="50" cy="56" r="32" fill="#ff922b"/><circle cx="38" cy="44" r="4" fill="rgba(255,255,255,0.45)"/></svg>`,
+      stroberi: `<svg viewBox="0 0 100 100"><path d="M34,26 L50,34 L66,26 L58,18 L50,24 L42,18 Z" fill="#40c057"/><path d="M28,32 C28,24 72,24 72,32 C72,58 56,84 50,84 C44,84 28,58 28,32 Z" fill="#ff4d6d"/><circle cx="42" cy="44" r="2.2" fill="#fff3bf"/><circle cx="58" cy="44" r="2.2" fill="#fff3bf"/><circle cx="50" cy="56" r="2.2" fill="#fff3bf"/><circle cx="44" cy="68" r="2.2" fill="#fff3bf"/><circle cx="56" cy="68" r="2.2" fill="#fff3bf"/></svg>`,
+      donat: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="34" fill="#f59f00"/><path d="M18,46 C22,24 78,24 82,46 C76,54 68,46 60,52 C52,58 46,46 38,52 C30,58 22,50 18,46 Z" fill="#ff8787"/><circle cx="50" cy="50" r="11" fill="#eaf8ff"/></svg>`,
+      bola: `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="36" fill="#339af0"/><path d="M20,34 Q50,52 80,34" stroke="#fcc419" stroke-width="8" fill="none"/><path d="M20,66 Q50,48 80,66" stroke="#ff6b6b" stroke-width="8" fill="none"/><circle cx="50" cy="50" r="36" fill="none" stroke="#1864ab" stroke-width="3"/></svg>`,
+      balonIcon: `<svg viewBox="0 0 100 100"><ellipse cx="50" cy="44" rx="28" ry="34" fill="#fa5252"/><polygon points="50,78 43,85 57,85" fill="#fa5252"/><path d="M50,85 Q45,94 53,98" stroke="#495057" stroke-width="3" fill="none"/></svg>`,
+      conceptsIcon: `<svg viewBox="0 0 100 100"><circle cx="34" cy="54" r="24" fill="#ff922b"/><circle cx="74" cy="66" r="12" fill="#4dabf7"/><polygon points="50,12 62,26 38,26" fill="#40c057"/></svg>`
+    };
+
+    document.getElementById('menu-icon-animals').innerHTML = SVGS.singa;
+    document.getElementById('menu-icon-balloons').innerHTML = SVGS.balonIcon;
+    document.getElementById('menu-icon-vehicles').innerHTML = SVGS.roket;
+    document.getElementById('menu-icon-counting').innerHTML = SVGS.apel;
+    document.getElementById('menu-icon-concepts').innerHTML = SVGS.conceptsIcon;
+
+    /* =========================================================
+       3. CELEBRATION CONFETTI
+       ========================================================= */
+    function triggerConfetti(count = 26) {
+      const layer = document.getElementById('confetti-layer');
+      const colors = ['#ff6b6b', '#fcc419', '#51cf66', '#339af0', '#cc5de8', '#ff922b'];
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement('div');
+        piece.className = 'confetti-piece';
+        piece.style.left = (20 + Math.random() * 60) + 'vw';
+        piece.style.top = (25 + Math.random() * 25) + 'vh';
+        piece.style.background = colors[i % colors.length];
+        piece.style.setProperty('--dx', ((Math.random() - 0.5) * 320) + 'px');
+        piece.style.setProperty('--dy', (140 + Math.random() * 260) + 'px');
+        layer.appendChild(piece);
+        setTimeout(() => piece.remove(), 1350);
+      }
+    }
+
+    /* =========================================================
+       4. NAVIGATION & GLOBAL CONTROLS
+       ========================================================= */
+    const screens = {
+      home: document.getElementById('screen-home'),
+      animals: document.getElementById('screen-animals'),
+      balloons: document.getElementById('screen-balloons'),
+      vehicles: document.getElementById('screen-vehicles'),
+      counting: document.getElementById('screen-counting'),
+      concepts: document.getElementById('screen-concepts')
+    };
+
+    const titles = {
+      home: 'Dunia Bermain Si Kecil',
+      animals: 'Kenal Hewan',
+      balloons: 'Letuskan Balon',
+      vehicles: 'Gambar & Bayangan',
+      counting: 'Belajar Berhitung',
+      concepts: 'Kecil Besar & Posisi'
+    };
+
+    let currentScreen = 'home';
+
+    function showScreen(name) {
+      SoundEngine.ensureCtx();
+      Object.values(screens).forEach(s => s.classList.remove('active'));
+      screens[name].classList.add('active');
+      currentScreen = name;
+      document.getElementById('header-title').textContent = titles[name];
+      document.getElementById('btn-home').style.visibility = name === 'home' ? 'hidden' : 'visible';
+
+      if (name === 'animals') initAnimals();
+      if (name === 'balloons') startBalloons();
+      else stopBalloons();
+      if (name === 'vehicles') initVehicles();
+      if (name === 'counting') initCounting();
+      if (name === 'concepts') initConcepts();
+    }
+
+    document.querySelectorAll('.menu-card').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.target;
+        SoundEngine.playTone(523.25, 0.15, 'sine', 659.25);
+        showScreen(target);
+      });
+    });
+
+    document.getElementById('btn-home').addEventListener('click', () => {
+      SoundEngine.playTone(440, 0.15, 'sine', 330);
+      showScreen('home');
+    });
+
+    const btnSound = document.getElementById('btn-sound');
+    btnSound.addEventListener('click', () => {
+      const on = SoundEngine.toggle();
+      btnSound.textContent = on ? '🔊 Suara' : '🔇 Diam';
+      btnSound.classList.toggle('muted', !on);
+      if (on) SoundEngine.playTone(587.33, 0.15);
+    });
+
+    function shuffle(arr) {
+      return [...arr].sort(() => Math.random() - 0.5);
+    }
+
+    /* =========================================================
+       5. GAME 1: KENAL HEWAN (LEARN + GUESS MODE)
+       ========================================================= */
+    const ANIMALS = [
+      { id: 'kucing', name: 'Kucing', soundText: 'Meong!', speech: 'Kucing. Suaranya meong!' },
+      { id: 'anjing', name: 'Anjing', soundText: 'Guk-guk!', speech: 'Anjing. Suaranya guk-guk!' },
+      { id: 'sapi', name: 'Sapi', soundText: 'Mooo!', speech: 'Sapi. Suaranya mooo!' },
+      { id: 'bebek', name: 'Bebek', soundText: 'Kwek-kwek!', speech: 'Bebek. Suaranya kwek-kwek!' },
+      { id: 'singa', name: 'Singa', soundText: 'Aumm!', speech: 'Singa. Suaranya aumm!' },
+      { id: 'katak', name: 'Katak', soundText: 'Krok-krok!', speech: 'Katak. Suaranya krok-krok!' },
+      { id: 'gajah', name: 'Gajah', soundText: 'Preeet!', speech: 'Gajah. Suaranya preeet!' },
+      { id: 'ayam', name: 'Ayam', soundText: 'Kukuruyuk!', speech: 'Ayam. Suaranya kukuruyuk!' }
+    ];
+
+    let animalMode = 'learn';
+    let targetAnimal = null;
+
+    function initAnimals() {
+      const grid = document.getElementById('animal-grid');
+      grid.innerHTML = '';
+      ANIMALS.forEach(animal => {
+        const card = document.createElement('button');
+        card.className = 'animal-card';
+        card.innerHTML = `
+          <div class="animal-svg">${SVGS[animal.id]}</div>
+          <div class="animal-name">${animal.name}</div>
+          <div class="animal-sound">${animal.soundText}</div>
+        `;
+        card.addEventListener('click', () => onAnimalTap(animal, card));
+        grid.appendChild(card);
+      });
+      setAnimalMode(animalMode);
+    }
+
+    function setAnimalMode(mode) {
+      animalMode = mode;
+      document.getElementById('mode-learn').classList.toggle('active', mode === 'learn');
+      document.getElementById('mode-guess').classList.toggle('active', mode === 'guess');
+      const promptBox = document.getElementById('guess-prompt');
+      if (mode === 'guess') {
+        promptBox.classList.add('visible');
+        pickNextTargetAnimal();
+      } else {
+        promptBox.classList.remove('visible');
+        SoundEngine.speak('Sentuh gambar hewan untuk mendengar suaranya!');
+      }
+    }
+
+    function pickNextTargetAnimal() {
+      const choices = ANIMALS.filter(a => !targetAnimal || a.id !== targetAnimal.id);
+      targetAnimal = choices[Math.floor(Math.random() * choices.length)];
+      document.getElementById('guess-hint-icon').innerHTML = SVGS[targetAnimal.id];
+      document.getElementById('guess-text').textContent = `Di mana ${targetAnimal.name}?`;
+      SoundEngine.speak(`Di mana ${targetAnimal.name}?`);
+    }
+
+    function onAnimalTap(animal, card) {
+      if (animalMode === 'learn') {
+        card.classList.remove('bounce');
+        void card.offsetWidth;
+        card.classList.add('bounce');
+        SoundEngine.playAnimalFx(animal.id);
+        setTimeout(() => SoundEngine.speak(animal.speech), 350);
+      } else {
+        if (targetAnimal && animal.id === targetAnimal.id) {
+          card.classList.remove('bounce');
+          void card.offsetWidth;
+          card.classList.add('bounce');
+          SoundEngine.playSuccess();
+          triggerConfetti(22);
+          SoundEngine.speak(`Hebat! Itu ${animal.name}!`);
+          setTimeout(pickNextTargetAnimal, 1600);
+        } else {
+          card.classList.remove('shake');
+          void card.offsetWidth;
+          card.classList.add('shake');
+          SoundEngine.playGentleError();
+          SoundEngine.speak(`Itu ${animal.name}. Ayo cari ${targetAnimal.name}!`);
+        }
+      }
+    }
+
+    document.getElementById('mode-learn').addEventListener('click', () => setAnimalMode('learn'));
+    document.getElementById('mode-guess').addEventListener('click', () => setAnimalMode('guess'));
+    document.getElementById('guess-prompt').addEventListener('click', () => {
+      if (targetAnimal) SoundEngine.speak(`Di mana ${targetAnimal.name}?`);
+    });
+
+    /* =========================================================
+       6. GAME 2: LETUSKAN BALON
+       ========================================================= */
+    const BALLOON_COLORS = [
+      { name: 'Merah', hex: '#ff6b6b' },
+      { name: 'Biru', hex: '#339af0' },
+      { name: 'Kuning', hex: '#fcc419' },
+      { name: 'Hijau', hex: '#51cf66' },
+      { name: 'Ungu', hex: '#9775fa' },
+      { name: 'Oranye', hex: '#ff922b' }
+    ];
+
+    let balloonTimer = null;
+    let balloonAnimFrame = null;
+    let activeBalloons = [];
+    let poppedScore = 0;
+
+    function spawnBalloon() {
+      const stage = document.getElementById('balloon-stage');
+      if (!stage || currentScreen !== 'balloons') return;
+      const color = BALLOON_COLORS[Math.floor(Math.random() * BALLOON_COLORS.length)];
+      const stageWidth = stage.clientWidth || 320;
+      const stageHeight = stage.clientHeight || 420;
+
+      const el = document.createElement('div');
+      el.className = 'balloon';
+      el.innerHTML = `<div class="balloon-body" style="background:${color.hex}"><div class="balloon-string"></div></div>`;
+
+      const bObj = {
+        el,
+        color,
+        x: 16 + Math.random() * Math.max(40, stageWidth - 108),
+        y: stageHeight + 10,
+        speed: 1.05 + Math.random() * 0.85,
+        wobbleOffset: Math.random() * Math.PI * 2
+      };
+
+      el.style.left = bObj.x + 'px';
+      el.style.top = bObj.y + 'px';
+
+      el.addEventListener('pointerdown', (e) => {
+        e.preventDefault();
+        popBalloon(bObj);
+      });
+
+      stage.appendChild(el);
+      activeBalloons.push(bObj);
+    }
+
+    function popBalloon(bObj) {
+      if (!activeBalloons.includes(bObj)) return;
+      activeBalloons = activeBalloons.filter(b => b !== bObj);
+
+      const stage = document.getElementById('balloon-stage');
+      const word = document.createElement('div');
+      word.className = 'pop-word';
+      word.textContent = `Pop! ${bObj.color.name}`;
+      word.style.color = bObj.color.hex;
+      word.style.left = Math.min(bObj.x, (stage.clientWidth || 300) - 110) + 'px';
+      word.style.top = Math.max(20, bObj.y) + 'px';
+      stage.appendChild(word);
+      setTimeout(() => word.remove(), 850);
+
+      bObj.el.remove();
+      poppedScore++;
+      document.getElementById('balloon-count').textContent = poppedScore;
+      SoundEngine.playPop();
+      SoundEngine.speak(bObj.color.name);
+      if (poppedScore % 10 === 0) triggerConfetti(20);
+    }
+
+    function updateBalloons(ts) {
+      if (currentScreen !== 'balloons') return;
+      for (let i = activeBalloons.length - 1; i >= 0; i--) {
+        const b = activeBalloons[i];
+        b.y -= b.speed;
+        const sway = Math.sin(ts / 450 + b.wobbleOffset) * 10;
+        b.el.style.transform = `translateX(${sway}px)`;
+        b.el.style.top = b.y + 'px';
+        if (b.y < -140) {
+          b.el.remove();
+          activeBalloons.splice(i, 1);
+        }
+      }
+      balloonAnimFrame = requestAnimationFrame(updateBalloons);
+    }
+
+    function startBalloons() {
+      stopBalloons();
+      const stage = document.getElementById('balloon-stage');
+      stage.innerHTML = '';
+      activeBalloons = [];
+      for (let i = 0; i < 4; i++) {
+        setTimeout(spawnBalloon, i * 320);
+      }
+      balloonTimer = setInterval(() => {
+        if (activeBalloons.length < 8) spawnBalloon();
+      }, 1150);
+      balloonAnimFrame = requestAnimationFrame(updateBalloons);
+      SoundEngine.speak('Ayo letuskan balon warna-warni!');
+    }
+
+    function stopBalloons() {
+      if (balloonTimer) clearInterval(balloonTimer);
+      if (balloonAnimFrame) cancelAnimationFrame(balloonAnimFrame);
+      balloonTimer = null;
+      balloonAnimFrame = null;
+    }
+
+    document.getElementById('btn-more-balloons').addEventListener('click', () => {
+      for (let i = 0; i < 4; i++) setTimeout(spawnBalloon, i * 140);
+    });
+
+    /* =========================================================
+       7. GAME 3: GAMBAR & BAYANGAN (3 DIFFICULTY LEVELS)
+       ========================================================= */
+    const SHADOW_POOL = [
+      { id: 'mobil', name: 'Mobil' },
+      { id: 'bus', name: 'Bus' },
+      { id: 'pesawat', name: 'Pesawat' },
+      { id: 'roket', name: 'Roket' },
+      { id: 'kapal', name: 'Kapal' },
+      { id: 'helikopter', name: 'Helikopter' },
+      { id: 'bintang', name: 'Bintang' },
+      { id: 'hati', name: 'Hati' },
+      { id: 'rumah', name: 'Rumah' },
+      { id: 'payung', name: 'Payung' },
+      { id: 'bulan', name: 'Bulan' },
+      { id: 'pohon', name: 'Pohon' }
+    ];
+
+    const SHADOW_LEVELS = {
+      easy: { count: 3, hint: true, label: 'Mudah: 3 Gambar dengan Bantuan' },
+      medium: { count: 4, hint: false, label: 'Sedang: 4 Gambar Tanpa Bantuan' },
+      hard: { count: 6, hint: false, label: 'Tantangan: 6 Gambar!' }
+    };
+
+    let shadowLevel = 'easy';
+    let currentMatchItems = [];
+    let selectedItemId = null;
+    let matchedCount = 0;
+
+    document.querySelectorAll('#shadow-level-bar .mode-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        shadowLevel = btn.dataset.level;
+        document.querySelectorAll('#shadow-level-bar .mode-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        initVehicles();
+      });
+    });
+
+    function initVehicles() {
+      const cfg = SHADOW_LEVELS[shadowLevel];
+      matchedCount = 0;
+      selectedItemId = null;
+      currentMatchItems = shuffle(SHADOW_POOL).slice(0, cfg.count);
+      const bottomOrder = shuffle(currentMatchItems);
+
+      const topRow = document.getElementById('match-top-row');
+      const bottomRow = document.getElementById('match-bottom-row');
+      topRow.innerHTML = '';
+      bottomRow.innerHTML = '';
+
+      topRow.className = 'match-row' + (cfg.count === 4 ? ' cols-4' : cfg.count === 6 ? ' cols-6' : '');
+      bottomRow.className = 'match-row' + (cfg.count === 4 ? ' cols-4' : cfg.count === 6 ? ' cols-6' : '');
+
+      document.getElementById('match-instruction').textContent =
+        `${cfg.label} — Sentuh atau tarik gambar ke bayangannya!`;
+
+      currentMatchItems.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'draggable-item';
+        card.dataset.id = item.id;
+        card.innerHTML = `
+          <div class="match-svg">${SVGS[item.id]}</div>
+          <div class="match-label">${item.name}</div>
+        `;
+        card.addEventListener('click', () => selectMatchCard(item, card));
+        enableForgivingDrag(card, item);
+        topRow.appendChild(card);
+      });
+
+      bottomOrder.forEach(item => {
+        const slot = document.createElement('div');
+        slot.className = 'shadow-slot';
+        slot.dataset.id = item.id;
+        slot.innerHTML = `
+          <div class="match-svg silhouette">${SVGS[item.id]}</div>
+          <div class="match-label" style="color:#5c7cfa;">?</div>
+        `;
+        slot.addEventListener('click', () => tryMatchSlot(item.id, slot));
+        bottomRow.appendChild(slot);
+      });
+    }
+
+    function selectMatchCard(item, card) {
+      if (card.classList.contains('matched')) return;
+      document.querySelectorAll('.draggable-item').forEach(el => el.classList.remove('selected'));
+      document.querySelectorAll('.shadow-slot').forEach(el => el.classList.remove('hint-pulse'));
+
+      selectedItemId = item.id;
+      card.classList.add('selected');
+      SoundEngine.playVehicleFx(item.id);
+      SoundEngine.speak(item.name);
+
+      if (SHADOW_LEVELS[shadowLevel].hint) {
+        const targetSlot = document.querySelector(`.shadow-slot[data-id="${item.id}"]`);
+        if (targetSlot && !targetSlot.classList.contains('filled')) {
+          targetSlot.classList.add('hint-pulse');
+        }
+      }
+    }
+
+    function tryMatchSlot(slotId, slotEl) {
+      if (slotEl.classList.contains('filled')) return;
+      if (!selectedItemId) {
+        SoundEngine.speak('Sentuh dulu gambar yang berwarna di atas!');
+        return;
+      }
+      if (selectedItemId === slotId) {
+        const item = currentMatchItems.find(x => x.id === slotId);
+        const cardEl = document.querySelector(`.draggable-item[data-id="${slotId}"]`);
+        if (cardEl) {
+          cardEl.classList.remove('selected');
+          cardEl.classList.add('matched');
+        }
+        slotEl.classList.remove('hint-pulse');
+        slotEl.classList.add('filled');
+        slotEl.innerHTML = `
+          <div class="match-svg">${SVGS[item.id]}</div>
+          <div class="match-label" style="color:#2b8a3e;">${item.name} ✓</div>
+        `;
+        selectedItemId = null;
+        matchedCount++;
+        SoundEngine.playSuccess();
+        SoundEngine.speak(`Cocok! ${item.name}!`);
+
+        const totalNeeded = SHADOW_LEVELS[shadowLevel].count;
+        if (matchedCount === totalNeeded) {
+          triggerConfetti(32);
+          document.getElementById('match-instruction').textContent = '🎉 Hebat! Semua gambar cocok!';
+          setTimeout(initVehicles, 1800);
+        }
+      } else {
+        SoundEngine.playGentleError();
+        SoundEngine.speak('Coba perhatikan bentuk bayangannya lagi ya!');
+      }
+    }
+
+    function enableForgivingDrag(card, item) {
+      let startX = 0, startY = 0, dragging = false;
+
+      card.addEventListener('pointerdown', (e) => {
+        if (card.classList.contains('matched')) return;
+        startX = e.clientX;
+        startY = e.clientY;
+        dragging = true;
+        card.setPointerCapture(e.pointerId);
+      });
+
+      card.addEventListener('pointermove', (e) => {
+        if (!dragging) return;
+        const dx = e.clientX - startX;
+        const dy = e.clientY - startY;
+        if (Math.hypot(dx, dy) > 8) {
+          selectedItemId = item.id;
+          card.style.transform = `translate(${dx}px, ${dy}px) scale(1.08)`;
+          card.style.zIndex = '20';
+        }
+      });
+
+      card.addEventListener('pointerup', (e) => {
+        if (!dragging) return;
+        dragging = false;
+        card.style.transform = '';
+        card.style.zIndex = '5';
+
+        const slot = document.querySelector(`.shadow-slot[data-id="${item.id}"]`);
+        if (slot && !slot.classList.contains('filled')) {
+          const rect = slot.getBoundingClientRect();
+          const cx = rect.left + rect.width / 2;
+          const cy = rect.top + rect.height / 2;
+          if (Math.hypot(e.clientX - cx, e.clientY - cy) < 90) {
+            selectedItemId = item.id;
+            tryMatchSlot(item.id, slot);
+          }
+        }
+      });
+    }
+
+    /* =========================================================
+       8. GAME 4: BELAJAR BERHITUNG 1–20 + PILIH TOTAL ANGKA
+       ========================================================= */
+    const NUMBER_WORDS = [
+      '',
+      'Satu', 'Dua', 'Tiga', 'Empat', 'Lima',
+      'Enam', 'Tujuh', 'Delapan', 'Sembilan', 'Sepuluh',
+      'Sebelas', 'Dua belas', 'Tiga belas', 'Empat belas', 'Lima belas',
+      'Enam belas', 'Tujuh belas', 'Delapan belas', 'Sembilan belas', 'Dua puluh'
+    ];
+
+    const SCALE_NOTES = [261.63, 293.66, 329.63, 349.23, 392.00, 440.00, 493.88, 523.25];
+
+    const COUNT_THEMES = [
+      { key: 'apel', label: 'Apel' },
+      { key: 'jeruk', label: 'Jeruk' },
+      { key: 'stroberi', label: 'Stroberi' },
+      { key: 'donat', label: 'Donat' },
+      { key: 'bintang', label: 'Bintang' }
+    ];
+
+    let countRange = '1-5';
+    let targetCount = 1;
+    let currentCount = 0;
+    let currentTheme = COUNT_THEMES[0];
+    let quizSolved = false;
+
+    function getRangeBounds() {
+      if (countRange === '1-10') return { min: 1, max: 10 };
+      if (countRange === '1-20') return { min: 1, max: 20 };
+      return { min: 1, max: 5 };
+    }
+
+    function pickRandomInRange(excludeVal = null) {
+      const { min, max } = getRangeBounds();
+      let candidate = min;
+      let guard = 0;
+      do {
+        candidate = Math.floor(Math.random() * (max - min + 1)) + min;
+        guard++;
+      } while (candidate === excludeVal && guard < 20);
+      return candidate;
+    }
+
+    document.querySelectorAll('#count-range-bar .mode-pill[data-range]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        countRange = btn.dataset.range;
+        document.querySelectorAll('#count-range-bar .mode-pill[data-range]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        if (countRange === '1-10') targetCount = 6;
+        else if (countRange === '1-20') targetCount = 11;
+        else targetCount = 1;
+        initCounting();
+      });
+    });
+
+    document.getElementById('btn-count-random').addEventListener('click', () => {
+      targetCount = pickRandomInRange(targetCount);
+      initCounting();
+    });
+
+    function initCounting() {
+      currentCount = 0;
+      quizSolved = false;
+      currentTheme = COUNT_THEMES[Math.floor(Math.random() * COUNT_THEMES.length)];
+
+      document.getElementById('count-prompt').textContent =
+        `Ketuk setiap ${currentTheme.label} satu per satu!`;
+      document.getElementById('count-progress').textContent =
+        `Sudah dihitung: 0`;
+
+      const quizPanel = document.getElementById('count-quiz-panel');
+      quizPanel.classList.remove('visible');
+
+      const arena = document.getElementById('count-arena');
+      arena.innerHTML = '';
+      arena.className = 'count-arena';
+      if (targetCount > 5) arena.classList.add('grid-5');
+      if (targetCount > 10) arena.classList.add('size-sm');
+      else if (targetCount > 5) arena.classList.add('size-md');
+
+      for (let i = 0; i < targetCount; i++) {
+        const btn = document.createElement('button');
+        btn.className = 'count-item';
+        btn.innerHTML = `<div class="count-svg">${SVGS[currentTheme.key]}</div>`;
+        btn.addEventListener('click', () => handleCountTap(btn));
+        arena.appendChild(btn);
+      }
+      SoundEngine.speak(`Ayo ketuk dan hitung ${currentTheme.label}!`);
+    }
+
+    function handleCountTap(btn) {
+      if (btn.classList.contains('counted')) {
+        const num = Number(btn.dataset.num);
+        const note = SCALE_NOTES[(num - 1) % SCALE_NOTES.length];
+        SoundEngine.playTone(note, 0.22, 'triangle');
+        SoundEngine.speak(NUMBER_WORDS[num]);
+        return;
+      }
+
+      currentCount++;
+      btn.classList.add('counted');
+      btn.dataset.num = currentCount;
+
+      const badge = document.createElement('div');
+      badge.className = 'count-badge';
+      badge.textContent = currentCount;
+      btn.appendChild(badge);
+
+      document.getElementById('count-progress').textContent =
+        `Sudah dihitung: ${currentCount}`;
+
+      const note = SCALE_NOTES[(currentCount - 1) % SCALE_NOTES.length];
+      SoundEngine.playTone(note, 0.24, 'triangle');
+      SoundEngine.speak(NUMBER_WORDS[currentCount]);
+
+      if (currentCount === targetCount) {
+        setTimeout(showCountingQuiz, 650);
+      }
+    }
+
+    function showCountingQuiz() {
+      const quizPanel = document.getElementById('count-quiz-panel');
+      const questionEl = document.getElementById('quiz-question');
+      const optionsEl = document.getElementById('quiz-options');
+
+      document.getElementById('count-prompt').textContent =
+        `Selesai menghitung! Sekarang pilih total angkanya:`;
+      questionEl.textContent =
+        `Ada berapa ${currentTheme.label} semuanya?`;
+
+      const { max } = getRangeBounds();
+      const upperLimit = Math.max(max, targetCount + 2, 5);
+      const choiceSet = new Set([targetCount]);
+
+      const offsets = [-3, -2, -1, 1, 2, 3, 4, -4];
+      for (const off of shuffle(offsets)) {
+        if (choiceSet.size >= 4) break;
+        const candidate = targetCount + off;
+        if (candidate >= 1 && candidate <= upperLimit) {
+          choiceSet.add(candidate);
+        }
+      }
+      while (choiceSet.size < 4) {
+        choiceSet.add(Math.floor(Math.random() * upperLimit) + 1);
+      }
+
+      const choices = shuffle([...choiceSet]);
+      optionsEl.innerHTML = '';
+
+      choices.forEach(num => {
+        const btn = document.createElement('button');
+        btn.className = 'quiz-choice-btn';
+        btn.textContent = num;
+        btn.addEventListener('click', () => handleQuizAnswer(num, btn));
+        optionsEl.appendChild(btn);
+      });
+
+      quizPanel.classList.add('visible');
+      SoundEngine.speak(`Ada berapa ${currentTheme.label} semuanya? Pilih angkanya!`);
+    }
+
+    function handleQuizAnswer(selectedNum, btnEl) {
+      if (quizSolved) return;
+
+      if (selectedNum === targetCount) {
+        quizSolved = true;
+        btnEl.classList.add('correct');
+        SoundEngine.playSuccess();
+        triggerConfetti(30);
+        SoundEngine.speak(`Pintar sekali! Ada ${NUMBER_WORDS[targetCount]} ${currentTheme.label}!`);
+
+        const { min, max } = getRangeBounds();
+        targetCount = targetCount >= max ? min : targetCount + 1;
+        setTimeout(initCounting, 2200);
+      } else {
+        btnEl.classList.remove('wrong');
+        void btnEl.offsetWidth;
+        btnEl.classList.add('wrong');
+        SoundEngine.playGentleError();
+        SoundEngine.speak(`Itu angka ${NUMBER_WORDS[selectedNum]}. Coba lihat angka terakhir yang kamu hitung!`);
+      }
+    }
+
+    /* =========================================================
+       9. GAME 5: KECIL BESAR, ATAS BAWAH, DI DALAM DI LUAR
+       ========================================================= */
+    function makeScaledSvg(innerSvg, scale) {
+      const offset = (100 - 100 * scale) / 2;
+      return `<svg viewBox="0 0 100 100">
+        <line x1="14" y1="92" x2="86" y2="92" stroke="#dee2e6" stroke-width="4" stroke-linecap="round"/>
+        <g transform="translate(${offset}, ${90 - 90 * scale}) scale(${scale})">${innerSvg}</g>
+      </svg>`;
+    }
+
+    const CONCEPT_ROUNDS = [
+      /* 1. KECIL vs BESAR */
+      {
+        category: 'size',
+        tag: '🐘 Kecil / Besar',
+        options: [
+          {
+            key: 'big',
+            prompt: 'Sentuh Gajah yang BESAR!',
+            label: 'Gajah Besar ✓',
+            wrongHint: 'Itu gajah yang kecil. Ayo cari gajah yang besar!',
+            svg: makeScaledSvg(SVGS.gajah, 0.92)
+          },
+          {
+            key: 'small',
+            prompt: 'Sentuh Gajah yang KECIL!',
+            label: 'Gajah Kecil ✓',
+            wrongHint: 'Itu gajah yang besar. Ayo cari gajah yang kecil!',
+            svg: makeScaledSvg(SVGS.gajah, 0.42)
+          }
+        ]
+      },
+      {
+        category: 'size',
+        tag: '⚽ Kecil / Besar',
+        options: [
+          {
+            key: 'big',
+            prompt: 'Sentuh Bola yang BESAR!',
+            label: 'Bola Besar ✓',
+            wrongHint: 'Itu bola yang kecil. Ayo cari bola yang besar!',
+            svg: makeScaledSvg(SVGS.bola, 0.92)
+          },
+          {
+            key: 'small',
+            prompt: 'Sentuh Bola yang KECIL!',
+            label: 'Bola Kecil ✓',
+            wrongHint: 'Itu bola yang besar. Ayo cari bola yang kecil!',
+            svg: makeScaledSvg(SVGS.bola, 0.40)
+          }
+        ]
+      },
+      {
+        category: 'size',
+        tag: '🍎 Kecil / Besar',
+        options: [
+          {
+            key: 'big',
+            prompt: 'Sentuh Apel yang BESAR!',
+            label: 'Apel Besar ✓',
+            wrongHint: 'Itu apel yang kecil. Ayo cari apel yang besar!',
+            svg: makeScaledSvg(SVGS.apel, 0.92)
+          },
+          {
+            key: 'small',
+            prompt: 'Sentuh Apel yang KECIL!',
+            label: 'Apel Kecil ✓',
+            wrongHint: 'Itu apel yang besar. Ayo cari apel yang kecil!',
+            svg: makeScaledSvg(SVGS.apel, 0.42)
+          }
+        ]
+      },
+      {
+        category: 'size',
+        tag: '🚗 Kecil / Besar',
+        options: [
+          {
+            key: 'big',
+            prompt: 'Sentuh Mobil yang BESAR!',
+            label: 'Mobil Besar ✓',
+            wrongHint: 'Itu mobil yang kecil. Ayo cari mobil yang besar!',
+            svg: makeScaledSvg(SVGS.mobil, 0.92)
+          },
+          {
+            key: 'small',
+            prompt: 'Sentuh Mobil yang KECIL!',
+            label: 'Mobil Kecil ✓',
+            wrongHint: 'Itu mobil yang besar. Ayo cari mobil yang kecil!',
+            svg: makeScaledSvg(SVGS.mobil, 0.44)
+          }
+        ]
+      },
+
+      /* 2. ATAS vs BAWAH */
+      {
+        category: 'vertical',
+        tag: '⬆️ Atas / Bawah',
+        options: [
+          {
+            key: 'top',
+            prompt: 'Sentuh Kucing yang ada di ATAS meja!',
+            label: 'Di Atas Meja ✓',
+            wrongHint: 'Itu kucing di bawah meja. Ayo cari yang di atas meja!',
+            svg: `<svg viewBox="0 0 100 100">
+              <line x1="10" y1="92" x2="90" y2="92" stroke="#adb5bd" stroke-width="4" stroke-linecap="round"/>
+              <rect x="18" y="54" width="64" height="8" rx="4" fill="#d97706"/>
+              <rect x="24" y="62" width="7" height="30" rx="2" fill="#b45309"/>
+              <rect x="69" y="62" width="7" height="30" rx="2" fill="#b45309"/>
+              <g transform="translate(31, 16) scale(0.38)">${SVGS.kucing}</g>
+            </svg>`
+          },
+          {
+            key: 'bottom',
+            prompt: 'Sentuh Kucing yang ada di BAWAH meja!',
+            label: 'Di Bawah Meja ✓',
+            wrongHint: 'Itu kucing di atas meja. Ayo cari yang di bawah meja!',
+            svg: `<svg viewBox="0 0 100 100">
+              <line x1="10" y1="92" x2="90" y2="92" stroke="#adb5bd" stroke-width="4" stroke-linecap="round"/>
+              <rect x="18" y="42" width="64" height="8" rx="4" fill="#d97706"/>
+              <rect x="24" y="50" width="7" height="42" rx="2" fill="#b45309"/>
+              <rect x="69" y="50" width="7" height="42" rx="2" fill="#b45309"/>
+              <g transform="translate(32, 54) scale(0.36)">${SVGS.kucing}</g>
+            </svg>`
+          }
+        ]
+      },
+      {
+        category: 'vertical',
+        tag: '⬆️ Atas / Bawah',
+        options: [
+          {
+            key: 'top',
+            prompt: 'Sentuh Bola yang ada di ATAS kursi!',
+            label: 'Di Atas Kursi ✓',
+            wrongHint: 'Itu bola di bawah kursi. Ayo cari yang di atas kursi!',
+            svg: `<svg viewBox="0 0 100 100">
+              <line x1="10" y1="92" x2="90" y2="92" stroke="#adb5bd" stroke-width="4" stroke-linecap="round"/>
+              <rect x="26" y="20" width="8" height="72" rx="4" fill="#3b5bdb"/>
+              <rect x="26" y="56" width="44" height="8" rx="4" fill="#4c6ef5"/>
+              <rect x="62" y="64" width="8" height="28" rx="3" fill="#3b5bdb"/>
+              <circle cx="48" cy="43" r="13" fill="#ff6b6b"/>
+              <path d="M37,39 Q48,47 59,39" stroke="#fcc419" stroke-width="4" fill="none"/>
+            </svg>`
+          },
+          {
+            key: 'bottom',
+            prompt: 'Sentuh Bola yang ada di BAWAH kursi!',
+            label: 'Di Bawah Kursi ✓',
+            wrongHint: 'Itu bola di atas kursi. Ayo cari yang di bawah kursi!',
+            svg: `<svg viewBox="0 0 100 100">
+              <line x1="10" y1="92" x2="90" y2="92" stroke="#adb5bd" stroke-width="4" stroke-linecap="round"/>
+              <rect x="26" y="16" width="8" height="76" rx="4" fill="#3b5bdb"/>
+              <rect x="26" y="48" width="44" height="8" rx="4" fill="#4c6ef5"/>
+              <rect x="62" y="56" width="8" height="36" rx="3" fill="#3b5bdb"/>
+              <circle cx="48" cy="79" r="12" fill="#ff6b6b"/>
+              <path d="M38,75 Q48,83 58,75" stroke="#fcc419" stroke-width="4" fill="none"/>
+            </svg>`
+          }
+        ]
+      },
+      {
+        category: 'vertical',
+        tag: '⬆️ Atas / Bawah',
+        options: [
+          {
+            key: 'top',
+            prompt: 'Sentuh Ayam yang ada di ATAS pohon!',
+            label: 'Di Atas Pohon ✓',
+            wrongHint: 'Itu ayam di bawah pohon. Ayo cari yang di atas pohon!',
+            svg: `<svg viewBox="0 0 100 100">
+              <rect x="10" y="88" width="80" height="6" rx="3" fill="#8ce99a"/>
+              <rect x="44" y="62" width="12" height="26" rx="3" fill="#8d5524"/>
+              <circle cx="50" cy="46" r="22" fill="#40c057"/>
+              <circle cx="35" cy="54" r="14" fill="#51cf66"/>
+              <circle cx="65" cy="54" r="14" fill="#51cf66"/>
+              <g transform="translate(36, 4) scale(0.28)">${SVGS.ayam}</g>
+            </svg>`
+          },
+          {
+            key: 'bottom',
+            prompt: 'Sentuh Ayam yang ada di BAWAH pohon!',
+            label: 'Di Bawah Pohon ✓',
+            wrongHint: 'Itu ayam di atas pohon. Ayo cari yang di bawah pohon!',
+            svg: `<svg viewBox="0 0 100 100">
+              <rect x="10" y="88" width="80" height="6" rx="3" fill="#8ce99a"/>
+              <rect x="44" y="54" width="12" height="34" rx="3" fill="#8d5524"/>
+              <circle cx="50" cy="36" r="24" fill="#40c057"/>
+              <circle cx="34" cy="45" r="15" fill="#51cf66"/>
+              <circle cx="66" cy="45" r="15" fill="#51cf66"/>
+              <g transform="translate(56, 62) scale(0.28)">${SVGS.ayam}</g>
+            </svg>`
+          }
+        ]
+      },
+      {
+        category: 'vertical',
+        tag: '⬆️ Atas / Bawah',
+        options: [
+          {
+            key: 'top',
+            prompt: 'Sentuh Mobil yang ada di ATAS jembatan!',
+            label: 'Di Atas Jembatan ✓',
+            wrongHint: 'Itu mobil di bawah jembatan. Ayo cari yang di atas jembatan!',
+            svg: `<svg viewBox="0 0 100 100">
+              <line x1="8" y1="90" x2="92" y2="90" stroke="#adb5bd" stroke-width="4" stroke-linecap="round"/>
+              <path d="M12,90 L12,48 L88,48 L88,90 L70,90 C70,66 30,66 30,90 Z" fill="#868e96"/>
+              <rect x="10" y="44" width="80" height="6" rx="3" fill="#495057"/>
+              <g transform="translate(32, 16) scale(0.36)">${SVGS.mobil}</g>
+            </svg>`
+          },
+          {
+            key: 'bottom',
+            prompt: 'Sentuh Mobil yang ada di BAWAH jembatan!',
+            label: 'Di Bawah Jembatan ✓',
+            wrongHint: 'Itu mobil di atas jembatan. Ayo cari yang di bawah jembatan!',
+            svg: `<svg viewBox="0 0 100 100">
+              <line x1="8" y1="90" x2="92" y2="90" stroke="#adb5bd" stroke-width="4" stroke-linecap="round"/>
+              <path d="M12,90 L12,42 L88,42 L88,90 L72,90 C72,62 28,62 28,90 Z" fill="#868e96"/>
+              <rect x="10" y="38" width="80" height="6" rx="3" fill="#495057"/>
+              <g transform="translate(33, 62) scale(0.34)">${SVGS.mobil}</g>
+            </svg>`
+          }
+        ]
+      },
+
+      /* 3. DI DALAM vs DI LUAR */
+      {
+        category: 'containment',
+        tag: '📦 Dalam / Luar',
+        options: [
+          {
+            key: 'inside',
+            prompt: 'Sentuh Kucing yang ada DI DALAM kotak!',
+            label: 'Di Dalam Kotak ✓',
+            wrongHint: 'Itu kucing di luar kotak. Ayo cari yang di dalam kotak!',
+            svg: `<svg viewBox="0 0 100 100">
+              <rect x="24" y="48" width="52" height="38" rx="4" fill="#b45309"/>
+              <g transform="translate(28, 22) scale(0.44)">${SVGS.kucing}</g>
+              <rect x="22" y="54" width="56" height="34" rx="4" fill="#d97706" stroke="#92400e" stroke-width="2"/>
+              <polygon points="22,54 14,44 46,44 50,54" fill="#f59e0b"/>
+              <polygon points="78,54 86,44 54,44 50,54" fill="#f59e0b"/>
+            </svg>`
+          },
+          {
+            key: 'outside',
+            prompt: 'Sentuh Kucing yang ada DI LUAR kotak!',
+            label: 'Di Luar Kotak ✓',
+            wrongHint: 'Itu kucing di dalam kotak. Ayo cari yang di luar kotak!',
+            svg: `<svg viewBox="0 0 100 100">
+              <line x1="10" y1="88" x2="90" y2="88" stroke="#adb5bd" stroke-width="4" stroke-linecap="round"/>
+              <rect x="14" y="50" width="40" height="36" rx="4" fill="#d97706" stroke="#92400e" stroke-width="2"/>
+              <polygon points="14,50 8,42 32,42 34,50" fill="#f59e0b"/>
+              <polygon points="54,50 60,42 36,42 34,50" fill="#f59e0b"/>
+              <g transform="translate(56, 48) scale(0.42)">${SVGS.kucing}</g>
+            </svg>`
+          }
+        ]
+      },
+      {
+        category: 'containment',
+        tag: '🧺 Dalam / Luar',
+        options: [
+          {
+            key: 'inside',
+            prompt: 'Sentuh Apel yang ada DI DALAM keranjang!',
+            label: 'Di Dalam Keranjang ✓',
+            wrongHint: 'Itu apel di luar keranjang. Ayo cari yang di dalam keranjang!',
+            svg: `<svg viewBox="0 0 100 100">
+              <path d="M32,48 Q50,22 68,48" stroke="#b45309" stroke-width="5" fill="none"/>
+              <g transform="translate(31, 30) scale(0.38)">${SVGS.apel}</g>
+              <polygon points="24,52 76,52 68,86 32,86" fill="#f59e0b" stroke="#b45309" stroke-width="3"/>
+              <line x1="36" y1="52" x2="40" y2="86" stroke="#b45309" stroke-width="2.5"/>
+              <line x1="50" y1="52" x2="50" y2="86" stroke="#b45309" stroke-width="2.5"/>
+              <line x1="64" y1="52" x2="60" y2="86" stroke="#b45309" stroke-width="2.5"/>
+            </svg>`
+          },
+          {
+            key: 'outside',
+            prompt: 'Sentuh Apel yang ada DI LUAR keranjang!',
+            label: 'Di Luar Keranjang ✓',
+            wrongHint: 'Itu apel di dalam keranjang. Ayo cari yang di luar keranjang!',
+            svg: `<svg viewBox="0 0 100 100">
+              <line x1="10" y1="88" x2="90" y2="88" stroke="#adb5bd" stroke-width="4" stroke-linecap="round"/>
+              <path d="M22,52 Q36,30 50,52" stroke="#b45309" stroke-width="4" fill="none"/>
+              <polygon points="14,54 56,54 50,86 20,86" fill="#f59e0b" stroke="#b45309" stroke-width="3"/>
+              <g transform="translate(58, 52) scale(0.38)">${SVGS.apel}</g>
+            </svg>`
+          }
+        ]
+      },
+      {
+        category: 'containment',
+        tag: '🐟 Dalam / Luar',
+        options: [
+          {
+            key: 'inside',
+            prompt: 'Sentuh Ikan yang ada DI DALAM akuarium!',
+            label: 'Di Dalam Akuarium ✓',
+            wrongHint: 'Itu ikan di luar akuarium. Ayo cari yang di dalam akuarium!',
+            svg: `<svg viewBox="0 0 100 100">
+              <circle cx="50" cy="54" r="34" fill="#d0ebff" stroke="#339af0" stroke-width="4"/>
+              <path d="M20,44 Q50,50 80,44 A34,34 0 0,1 20,44 Z" fill="#74c0fc" opacity="0.65"/>
+              <ellipse cx="50" cy="60" rx="14" ry="9" fill="#ff922b"/>
+              <polygon points="62,60 72,53 72,67" fill="#ff922b"/>
+              <circle cx="43" cy="58" r="2.2" fill="#233142"/>
+            </svg>`
+          },
+          {
+            key: 'outside',
+            prompt: 'Sentuh Ikan yang ada DI LUAR akuarium!',
+            label: 'Di Luar Akuarium ✓',
+            wrongHint: 'Itu ikan di dalam akuarium. Ayo cari yang di luar akuarium!',
+            svg: `<svg viewBox="0 0 100 100">
+              <line x1="10" y1="88" x2="90" y2="88" stroke="#adb5bd" stroke-width="4" stroke-linecap="round"/>
+              <circle cx="36" cy="58" r="26" fill="#d0ebff" stroke="#339af0" stroke-width="4"/>
+              <ellipse cx="78" cy="58" rx="13" ry="8" fill="#ff922b"/>
+              <polygon points="89,58 97,52 97,64" fill="#ff922b"/>
+              <circle cx="72" cy="56" r="2" fill="#233142"/>
+            </svg>`
+          }
+        ]
+      },
+      {
+        category: 'containment',
+        tag: '🪣 Dalam / Luar',
+        options: [
+          {
+            key: 'inside',
+            prompt: 'Sentuh Bola yang ada DI DALAM ember!',
+            label: 'Di Dalam Ember ✓',
+            wrongHint: 'Itu bola di luar ember. Ayo cari yang di dalam ember!',
+            svg: `<svg viewBox="0 0 100 100">
+              <ellipse cx="50" cy="46" rx="26" ry="8" fill="#1864ab"/>
+              <circle cx="50" cy="42" r="15" fill="#ff6b6b"/>
+              <path d="M37,39 Q50,46 63,39" stroke="#fcc419" stroke-width="4" fill="none"/>
+              <polygon points="24,46 76,46 68,86 32,86" fill="#339af0" stroke="#1864ab" stroke-width="3"/>
+            </svg>`
+          },
+          {
+            key: 'outside',
+            prompt: 'Sentuh Bola yang ada DI LUAR ember!',
+            label: 'Di Luar Ember ✓',
+            wrongHint: 'Itu bola di dalam ember. Ayo cari yang di luar ember!',
+            svg: `<svg viewBox="0 0 100 100">
+              <line x1="10" y1="88" x2="90" y2="88" stroke="#adb5bd" stroke-width="4" stroke-linecap="round"/>
+              <ellipse cx="35" cy="48" rx="20" ry="6" fill="#1864ab"/>
+              <polygon points="15,48 55,48 49,86 21,86" fill="#339af0" stroke="#1864ab" stroke-width="3"/>
+              <circle cx="75" cy="72" r="14" fill="#ff6b6b"/>
+              <path d="M63,69 Q75,76 87,69" stroke="#fcc419" stroke-width="4" fill="none"/>
+            </svg>`
+          }
+        ]
+      }
+    ];
+
+    let conceptFilter = 'all';
+    let lastRoundIdx = -1;
+    let currentTargetOption = null;
+    let conceptSolved = false;
+
+    document.querySelectorAll('#concept-filter-bar .mode-pill').forEach(btn => {
+      btn.addEventListener('click', () => {
+        conceptFilter = btn.dataset.cat;
+        document.querySelectorAll('#concept-filter-bar .mode-pill').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        lastRoundIdx = -1;
+        initConcepts();
+      });
+    });
+
+    document.getElementById('concept-prompt-card').addEventListener('click', () => {
+      if (currentTargetOption) {
+        SoundEngine.speak(currentTargetOption.prompt);
+      }
+    });
+
+    function initConcepts() {
+      conceptSolved = false;
+      const pool = CONCEPT_ROUNDS
+        .map((r, idx) => ({ r, idx }))
+        .filter(item => conceptFilter === 'all' || item.r.category === conceptFilter);
+
+      let chosen = pool[Math.floor(Math.random() * pool.length)];
+      if (pool.length > 1 && chosen.idx === lastRoundIdx) {
+        const alt = pool.filter(x => x.idx !== lastRoundIdx);
+        chosen = alt[Math.floor(Math.random() * alt.length)];
+      }
+      lastRoundIdx = chosen.idx;
+
+      const round = chosen.r;
+      const targetIdx = Math.random() < 0.5 ? 0 : 1;
+      currentTargetOption = round.options[targetIdx];
+
+      document.getElementById('concept-tag').textContent = round.tag;
+      document.getElementById('concept-question-text').textContent = currentTargetOption.prompt;
+
+      const displayedOptions = shuffle(round.options);
+      const arena = document.getElementById('concept-arena');
+      arena.innerHTML = '';
+
+      displayedOptions.forEach(opt => {
+        const card = document.createElement('button');
+        card.className = 'concept-choice-card';
+        card.innerHTML = `
+          <div class="concept-visual">${opt.svg}</div>
+          <div class="concept-reveal-label">${opt.label}</div>
+        `;
+        card.addEventListener('click', () => handleConceptChoice(opt, card));
+        arena.appendChild(card);
+      });
+
+      SoundEngine.speak(currentTargetOption.prompt);
+    }
+
+    function handleConceptChoice(opt, cardEl) {
+      if (conceptSolved) return;
+
+      if (opt.key === currentTargetOption.key) {
+        conceptSolved = true;
+        cardEl.classList.add('correct');
+        SoundEngine.playSuccess();
+        triggerConfetti(28);
+        SoundEngine.speak(`Hebat! ${opt.label.replace(' ✓', '')}!`);
+        setTimeout(initConcepts, 1900);
+      } else {
+        cardEl.classList.remove('wrong');
+        void cardEl.offsetWidth;
+        cardEl.classList.add('wrong');
+        SoundEngine.playGentleError();
+        SoundEngine.speak(currentTargetOption.wrongHint);
+      }
+    }
+  </script>
+</body>
+</html>
